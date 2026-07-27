@@ -22,7 +22,7 @@
             --primary-darkred: #8A1218;   /* 深紅懸停與重點強調 */
             --secondary-navy: #111E38;    /* 輔助信任色：深邃海軍藍 */
             --accent-gold: #D4AF37;       /* 榮譽與質感動態金 */
-            --bg-light: #F8FAF9;          /* 日系清新插畫微米灰白背景 */
+            --bg-light: #F8FAF9;          /* 日系清新背景 */
             --bg-card: #FFFFFF;           /* 純白卡片背景 */
             --text-dark: #22252A;         /* 高對比內文黑 */
             --text-muted: #5A6270;        /* 次要說明灰 */
@@ -97,8 +97,9 @@
 
         .logo-img {
             height: 42px;
-            width: auto;
-            object-fit: contain;
+            width: 42px;
+            object-fit: cover;
+            border-radius: 8px;
             display: block;
         }
 
@@ -277,7 +278,7 @@
             border-radius: 20px;
             overflow: hidden;
             box-shadow: var(--shadow-sm);
-            height: 340px;
+            height: 380px;
             background: #EDF2F7;
         }
 
@@ -338,21 +339,20 @@
 
         .carousel-card-img {
             width: 100%;
-            height: 280px;
-            object-fit: contain;
+            height: 220px;
+            object-fit: cover;
             background-color: #F7F9FA;
-            padding: 16px;
         }
 
         .carousel-card-body {
-            padding: 16px;
+            padding: 20px 16px;
             text-align: center;
         }
 
         .carousel-card-body h4 {
             font-size: 16px;
             color: var(--secondary-navy);
-            margin-bottom: 8px;
+            margin-bottom: 12px;
             font-weight: 700;
         }
 
@@ -428,8 +428,8 @@
            4. 分頁內容：首頁 (Home View)
         ------------------------------------------------------------- */
         .hero-section {
-            background: linear-gradient(135deg, rgba(17, 30, 56, 0.92) 30%, rgba(138, 18, 24, 0.82) 100%), 
-                        url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1920&q=80') center/cover;
+            background: linear-gradient(135deg, rgba(17, 30, 56, 0.88) 30%, rgba(138, 18, 24, 0.82) 100%), 
+                        url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1920&q=80') center/cover;
             color: white;
             padding: 140px 4% 160px;
             text-align: center;
@@ -549,7 +549,7 @@
         .pillar-card {
             background: var(--bg-card);
             border-radius: 16px;
-            padding: 36px 28px;
+            padding: 32px 28px;
             box-shadow: var(--shadow-sm);
             border: 1px solid var(--border-light);
             transition: var(--transition);
@@ -570,16 +570,12 @@
             overflow: hidden;
             margin-bottom: 24px;
             background: #F8FAF9;
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
 
         .pillar-img-wrap img {
             width: 100%;
             height: 100%;
-            object-fit: contain;
-            padding: 12px;
+            object-fit: cover;
         }
 
         .pillar-card h3 {
@@ -624,11 +620,9 @@
 
         .quick-img {
             width: 40%;
-            background-size: contain;
+            background-size: cover;
             background-repeat: no-repeat;
             background-position: center;
-            background-color: #FAFBFD;
-            padding: 12px;
         }
 
         .quick-content {
@@ -882,7 +876,7 @@
 
         .branch-header-img {
             width: 100%;
-            height: 220px;
+            height: 240px;
             overflow: hidden;
             background: #F7F9FA;
         }
@@ -890,8 +884,7 @@
         .branch-header-img img {
             width: 100%;
             height: 100%;
-            object-fit: contain;
-            padding: 16px;
+            object-fit: cover;
         }
 
         .branch-header-banner {
@@ -1147,7 +1140,7 @@
             .grid-two-col { grid-template-columns: 1fr; }
             .testimonial-grid { grid-template-columns: 1fr; }
             .footer-grid { grid-template-columns: 1fr; }
-            .subpage-banner-container { height: 240px; }
+            .subpage-banner-container { height: 260px; }
         }
 
         @media (max-width: 768px) {
@@ -1175,7 +1168,7 @@
             .float-btn { width: 50px; height: 50px; font-size: 11px; }
 
             .footer-bottom { flex-direction: column; gap: 15px; text-align: center; }
-            .subpage-banner-container { height: 180px; }
+            .subpage-banner-container { height: 200px; }
         }
     </style>
 </head>
@@ -1184,8 +1177,8 @@
     <div class="header-container">
         <header>
             <a href="#home" class="logo-area" onclick="switchView('home')" title="回到首頁">
-                <img src="https://cdni.iconscout.com/illustration/premium/thumb/education-illustration-download-in-svg-png-gif-file-formats--school-study-book-learning-modern-pack-illustrations-3309943.png" alt="東德教育集團 LOGO" class="logo-img" onload="document.getElementById('logo-fallback').style.display='none';" onerror="this.style.display='none';">
-                <div id="logo-fallback" class="logo-icon">東</div>
+                <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=120&q=80" alt="東德教育集團 LOGO" class="logo-img" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';">
+                <div id="logo-fallback" class="logo-icon" style="display:none;">東</div>
                 <div class="logo-text">
                     <h1>東德教育集團</h1>
                     <p>East Education Group</p>
@@ -1242,82 +1235,82 @@
 
                         <!-- 卡片 1：資優數學衝刺 -->
                         <div class="carousel-card">
-                            <img src="https://cdni.iconscout.com/illustration/premium/thumb/math-lesson-illustration-download-in-svg-png-gif-file-formats--education-study-learning-school-pack-illustrations-3309945.png" alt="資優數學衝刺單頁" class="carousel-card-img">
+                            <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80" alt="資優數學衝刺單頁" class="carousel-card-img">
                             <div class="carousel-card-body">
                                 <h4>資優數學衝刺</h4>
-                                <a href="https://cdni.iconscout.com/illustration/premium/thumb/math-lesson-illustration-download-in-svg-png-gif-file-formats--education-study-learning-school-pack-illustrations-3309945.png" target="_blank" rel="noopener noreferrer" class="carousel-card-btn">詳細資訊 ➔</a>
+                                <a href="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1200&q=80" target="_blank" rel="noopener noreferrer" class="carousel-card-btn">詳細資訊 ➔</a>
                             </div>
                         </div>
 
                         <!-- 卡片 2：數學致勝夏令營 -->
                         <div class="carousel-card">
-                            <img src="https://cdni.iconscout.com/illustration/premium/thumb/online-education-illustration-download-in-svg-png-gif-file-formats--course-learning-study-school-pack-illustrations-3309946.png" alt="私中全科模擬試聽" class="carousel-card-img">
+                            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" alt="數學致勝夏令營" class="carousel-card-img">
                             <div class="carousel-card-body">
                                 <h4>數學致勝夏令營</h4>
-                                <a href="https://cdni.iconscout.com/illustration/premium/thumb/online-education-illustration-download-in-svg-png-gif-file-formats--course-learning-study-school-pack-illustrations-3309946.png" target="_blank" rel="noopener noreferrer" class="carousel-card-btn">詳細資訊 ➔</a>
+                                <a href="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80" target="_blank" rel="noopener noreferrer" class="carousel-card-btn">詳細資訊 ➔</a>
                             </div>
                         </div>
 
                         <!-- 卡片 3：SESS 一對一個別指導 -->
                         <div class="carousel-card">
-                            <img src="https://cdni.iconscout.com/illustration/premium/thumb/teacher-explaining-to-student-illustration-download-in-svg-png-gif-file-formats--tutoring-class-study-education-pack-illustrations-3309947.png" alt="國中會考 A++ 衝刺班" class="carousel-card-img">
+                            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80" alt="SESS 一對一個別指導" class="carousel-card-img">
                             <div class="carousel-card-body">
                                 <h4>SESS 一對一個別指導</h4>
-                                <a href="https://cdni.iconscout.com/illustration/premium/thumb/teacher-explaining-to-student-illustration-download-in-svg-png-gif-file-formats--tutoring-class-study-education-pack-illustrations-3309947.png" target="_blank" rel="noopener noreferrer" class="carousel-card-btn">詳細資訊 ➔</a>
+                                <a href="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1200&q=80" target="_blank" rel="noopener noreferrer" class="carousel-card-btn">詳細資訊 ➔</a>
                             </div>
                         </div>
 
                         <!-- 卡片 4：報名搶先抽好禮 -->
                         <div class="carousel-card">
-                            <img src="https://cdni.iconscout.com/illustration/premium/thumb/gift-box-reward-illustration-download-in-svg-png-gif-file-formats--surprise-package-present-pack-shopping-illustrations-3309948.png" alt="高中學測英數複習班" class="carousel-card-img">
+                            <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80" alt="報名搶先抽好禮" class="carousel-card-img">
                             <div class="carousel-card-body">
                                 <h4>報名搶先抽好禮</h4>
-                                <a href="https://cdni.iconscout.com/illustration/premium/thumb/gift-box-reward-illustration-download-in-svg-png-gif-file-formats--surprise-package-present-pack-shopping-illustrations-3309948.png" target="_blank" rel="noopener noreferrer" class="carousel-card-btn">詳細資訊 ➔</a>
+                                <a href="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80" target="_blank" rel="noopener noreferrer" class="carousel-card-btn">詳細資訊 ➔</a>
                             </div>
                         </div>
 
                         <!-- 卡片 5：免費試讀7日體驗 -->
                         <div class="carousel-card">
-                            <img src="https://cdni.iconscout.com/illustration/premium/thumb/student-reading-book-illustration-download-in-svg-png-gif-file-formats--studying-library-education-school-pack-illustrations-3309949.png" alt="SESS 一對一個別指導" class="carousel-card-img">
+                            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80" alt="免費試讀7日體驗" class="carousel-card-img">
                             <div class="carousel-card-body">
                                 <h4>免費試讀7日體驗</h4>
-                                <a href="https://cdni.iconscout.com/illustration/premium/thumb/student-reading-book-illustration-download-in-svg-png-gif-file-formats--studying-library-education-school-pack-illustrations-3309949.png" target="_blank" rel="noopener noreferrer" class="carousel-card-btn">詳細資訊 ➔</a>
+                                <a href="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1200&q=80" target="_blank" rel="noopener noreferrer" class="carousel-card-btn">詳細資訊 ➔</a>
                             </div>
                         </div>
 
                         <!-- 卡片 6：國小正英美語夏令營 -->
                         <div class="carousel-card">
-                            <img src="https://cdni.iconscout.com/illustration/premium/thumb/english-lesson-illustration-download-in-svg-png-gif-file-formats--language-course-study-education-pack-illustrations-3309950.png" alt="國小正英美語夏令營" class="carousel-card-img">
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80" alt="國小正英美語夏令營" class="carousel-card-img">
                             <div class="carousel-card-body">
                                 <h4>國小正英美語夏令營</h4>
-                                <a href="https://cdni.iconscout.com/illustration/premium/thumb/english-lesson-illustration-download-in-svg-png-gif-file-formats--language-course-study-education-pack-illustrations-3309950.png" target="_blank" rel="noopener noreferrer" class="carousel-card-btn">詳細資訊 ➔</a>
+                                <a href="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80" target="_blank" rel="noopener noreferrer" class="carousel-card-btn">詳細資訊 ➔</a>
                             </div>
                         </div>
 
                         <!-- 卡片 7：108課綱素養題型講座 -->
                         <div class="carousel-card">
-                            <img src="https://cdni.iconscout.com/illustration/premium/thumb/seminar-presentation-illustration-download-in-svg-png-gif-file-formats--lecture-speech-education-school-pack-illustrations-3309951.png" alt="國二理化觀念破解特訓" class="carousel-card-img">
+                            <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=800&q=80" alt="108課綱素養題型講座" class="carousel-card-img">
                             <div class="carousel-card-body">
                                 <h4>108課綱素養題型講座</h4>
-                                <a href="https://cdni.iconscout.com/illustration/premium/thumb/seminar-presentation-illustration-download-in-svg-png-gif-file-formats--lecture-speech-education-school-pack-illustrations-3309951.png" target="_blank" rel="noopener noreferrer" class="carousel-card-btn">詳細資訊 ➔</a>
+                                <a href="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=80" target="_blank" rel="noopener noreferrer" class="carousel-card-btn">詳細資訊 ➔</a>
                             </div>
                         </div>
 
                         <!-- 卡片 8：轉班學費全額吸收 -->
                         <div class="carousel-card">
-                            <img src="https://cdni.iconscout.com/illustration/premium/thumb/scholarship-cashback-illustration-download-in-svg-png-gif-file-formats--finance-discount-education-school-pack-illustrations-3309952.png" alt="108課綱素養題型講座" class="carousel-card-img">
+                            <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80" alt="轉班學費全額吸收" class="carousel-card-img">
                             <div class="carousel-card-body">
                                 <h4>轉班學費全額吸收</h4>
-                                <a href="https://cdni.iconscout.com/illustration/premium/thumb/scholarship-cashback-illustration-download-in-svg-png-gif-file-formats--finance-discount-education-school-pack-illustrations-3309952.png" target="_blank" rel="noopener noreferrer" class="carousel-card-btn">詳細資訊 ➔</a>
+                                <a href="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=80" target="_blank" rel="noopener noreferrer" class="carousel-card-btn">詳細資訊 ➔</a>
                             </div>
                         </div>
 
                         <!-- 卡片 9：私中專班 -->
                         <div class="carousel-card">
-                            <img src="https://cdni.iconscout.com/illustration/premium/thumb/graduation-success-illustration-download-in-svg-png-gif-file-formats--achievement-diploma-education-school-pack-illustrations-3309953.png" alt="秋季開學免費試讀週" class="carousel-card-img">
+                            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80" alt="私中專班" class="carousel-card-img">
                             <div class="carousel-card-body">
                                 <h4>私中專班</h4>
-                                <a href="https://cdni.iconscout.com/illustration/premium/thumb/graduation-success-illustration-download-in-svg-png-gif-file-formats--achievement-diploma-education-school-pack-illustrations-3309953.png" target="_blank" rel="noopener noreferrer" class="carousel-card-btn">詳細資訊 ➔</a>
+                                <a href="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80" target="_blank" rel="noopener noreferrer" class="carousel-card-btn">詳細資訊 ➔</a>
                             </div>
                         </div>
 
@@ -1356,21 +1349,21 @@
             <div class="pillars-grid">
                 <div class="pillar-card">
                     <div class="pillar-img-wrap">
-                        <img src="https://cdni.iconscout.com/illustration/premium/thumb/data-analysis-report-illustration-download-in-svg-png-gif-file-formats--growth-chart-business-pack-illustrations-3309944.png" alt="精準數據分析">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="精準大數據診斷">
                     </div>
                     <h3>精準大數據診斷</h3>
                     <p>捨棄傳統題海戰術。學生入班即進行全方位學力微觀診斷，揪出知識核心盲點，僅針對弱項進行封閉式精準打擊，讀書效率加倍提升。</p>
                 </div>
                 <div class="pillar-card">
                     <div class="pillar-img-wrap">
-                        <img src="https://cdni.iconscout.com/illustration/premium/thumb/textbook-study-illustration-download-in-svg-png-gif-file-formats--reading-books-education-school-pack-illustrations-3309943.png" alt="優質課綱教材">
+                        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80" alt="108課綱素養導向教材">
                     </div>
                     <h3>108課綱素養導向教材</h3>
                     <p>因應最新考題潮流，研發團隊量身打造「跨領域素養題庫」與「新型態混合題組」，擺脫死記硬背，提早培養圖表整合與邏輯推論實力。</p>
                 </div>
                 <div class="pillar-card">
                     <div class="pillar-img-wrap">
-                        <img src="https://cdni.iconscout.com/illustration/premium/thumb/teacher-and-student-interaction-illustration-download-in-svg-png-gif-file-formats--mentor-guidance-education-school-pack-illustrations-3309947.png" alt="雙軌導師">
+                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=80" alt="獨家雙軌導師照護">
                     </div>
                     <h3>獨家雙軌導師照護</h3>
                     <p>每位學生配置「權威講師」進行課業解惑，並搭配「專任導師」進行心理建設、進度控管與家長即時回報，築起最嚴密的防護網。</p>
@@ -1386,7 +1379,7 @@
             </div>
             <div class="quick-grid">
                 <div class="quick-box">
-                    <div class="quick-img" style="background-image: url('https://cdni.iconscout.com/illustration/premium/thumb/kids-studying-illustration-download-in-svg-png-gif-file-formats--children-learning-school-education-pack-illustrations-3309943.png');"></div>
+                    <div class="quick-img" style="background-image: url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80');"></div>
                     <div class="quick-content">
                         <h3>國小全面奠基與私中專班</h3>
                         <p>平日正英美語精緻引導、資優數學思考特訓，以及針對北部頂尖私中入學考的黃金全科衝刺計畫。</p>
@@ -1394,7 +1387,7 @@
                     </div>
                 </div>
                 <div class="quick-box">
-                    <div class="quick-img" style="background-image: url('https://cdni.iconscout.com/illustration/premium/thumb/student-exam-prep-illustration-download-in-svg-png-gif-file-formats--test-taking-education-school-pack-illustrations-3309949.png');"></div>
+                    <div class="quick-img" style="background-image: url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80');"></div>
                     <div class="quick-content">
                         <h3>國中會考頂尖 A++ 戰略班</h3>
                         <p>透析國一、國二進度脈絡，國三總複習採取全考點地毯式搜羅，搭配每週模擬考建立實戰心理素質。</p>
@@ -1402,7 +1395,7 @@
                     </div>
                 </div>
                 <div class="quick-box">
-                    <div class="quick-img" style="background-image: url('https://cdni.iconscout.com/illustration/premium/thumb/group-study-illustration-download-in-svg-png-gif-file-formats--teamwork-discussion-education-school-pack-illustrations-3309946.png');"></div>
+                    <div class="quick-img" style="background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80');"></div>
                     <div class="quick-content">
                         <h3>高中學測新制高分策略班</h3>
                         <p>面對學測多元題型與學習歷程檔案的雙重壓力，提供英數物化高效超前部署及核心素養歷程指導。</p>
@@ -1410,7 +1403,7 @@
                     </div>
                 </div>
                 <div class="quick-box">
-                    <div class="quick-img" style="background-image: url('https://cdni.iconscout.com/illustration/premium/thumb/one-on-one-tutoring-illustration-download-in-svg-png-gif-file-formats--private-lesson-education-school-pack-illustrations-3309947.png');"></div>
+                    <div class="quick-img" style="background-image: url('https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80');"></div>
                     <div class="quick-content">
                         <h3>SESS 頂級客製化一對一</h3>
                         <p>為時間緊湊、特定學科遭遇嚴重瓶頸或極具資優天賦的學子，量身訂製一對一極致效能教學環境。</p>
@@ -1432,7 +1425,7 @@
         </div>
 
         <div class="subpage-banner-container">
-            <img src="https://cdni.iconscout.com/illustration/premium/thumb/elementary-school-class-illustration-download-in-svg-png-gif-file-formats--children-learning-education-pack-illustrations-3309943.png" class="subpage-banner-img" alt="國小生開心學習">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1400&q=80" class="subpage-banner-img" alt="國小生開心學習情境">
         </div>
 
         <div class="course-layout-box">
@@ -1521,7 +1514,7 @@
         </div>
 
         <div class="subpage-banner-container">
-            <img src="https://cdni.iconscout.com/illustration/premium/thumb/student-studying-with-books-illustration-download-in-svg-png-gif-file-formats--desk-laptop-education-pack-illustrations-3309949.png" class="subpage-banner-img" alt="專注的國中生與錯題本">
+            <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1400&q=80" class="subpage-banner-img" alt="專注的國中課堂與學習">
         </div>
 
         <div class="course-layout-box">
@@ -1574,7 +1567,7 @@
         </div>
 
         <div class="subpage-banner-container">
-            <img src="https://cdni.iconscout.com/illustration/premium/thumb/high-school-discussion-illustration-download-in-svg-png-gif-file-formats--teamwork-study-group-education-pack-illustrations-3309946.png" class="subpage-banner-img" alt="高中生討論與學習歷程">
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=80" class="subpage-banner-img" alt="高中討論與自主學習">
         </div>
 
         <div class="course-layout-box">
@@ -1606,7 +1599,7 @@
                     <tr>
                         <td class="highlight-td">高一 </td>
                         <td>銜接國高中巨大斷層，穩紮穩打完成必修學分，著重數英主科深度建立。</td>
-                        <td>引引導學生進行科展、自主學習計畫選題，建立清晰的研究方法論。</td>
+                        <td>引導學生進行科展、自主學習計畫選題，建立清晰的研究方法論。</td>
                     </tr>
                     <tr>
                         <td class="highlight-td">高二 </td>
@@ -1634,7 +1627,7 @@
         </div>
 
         <div class="subpage-banner-container">
-            <img src="https://cdni.iconscout.com/illustration/premium/thumb/one-on-one-tutoring-session-illustration-download-in-svg-png-gif-file-formats--teacher-student-education-pack-illustrations-3309947.png" class="subpage-banner-img" alt="SESS一對一精準教學">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=80" class="subpage-banner-img" alt="SESS一對一精準教學情境">
         </div>
 
         <div class="course-layout-box">
@@ -1737,7 +1730,7 @@
         <div class="branch-card-grid">
             <div class="branch-detail-box">
                 <div class="branch-header-img">
-                    <img src="https://cdni.iconscout.com/illustration/premium/thumb/school-building-illustration-download-in-svg-png-gif-file-formats--education-campus-structure-pack-illustrations-3309943.png" alt="東湖校區教室">
+                    <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80" alt="東湖校區教室實景">
                 </div>
                 <div class="branch-header-banner">
                     <h3>東湖校區 </h3>
@@ -1765,7 +1758,7 @@
 
             <div class="branch-detail-box">
                 <div class="branch-header-img">
-                    <img src="https://cdni.iconscout.com/illustration/premium/thumb/modern-academy-building-illustration-download-in-svg-png-gif-file-formats--campus-education-pack-illustrations-3309943.png" alt="麗山校區教室">
+                    <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80" alt="麗山校區教室實景">
                 </div>
                 <div class="branch-header-banner" style="background-color: var(--primary-red);">
                     <h3>麗山校區</h3>
