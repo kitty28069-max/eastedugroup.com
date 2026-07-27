@@ -22,15 +22,14 @@
             --primary-darkred: #8A1218;   /* 深紅懸停與重點強調 */
             --secondary-navy: #111E38;    /* 輔助信任色：深邃海軍藍 */
             --accent-gold: #D4AF37;       /* 榮譽與質感金 */
-            --bg-light: #FAF9F6;          /* 溫潤明亮淺米白背景 */
+            --bg-light: #FDFBFA;          /* 精緻溫潤淺米白背景 */
             --bg-card: #FFFFFF;           /* 純白卡片背景 */
             --text-dark: #22252A;         /* 高對比內文黑 */
             --text-muted: #5A6270;        /* 次要說明灰 */
             --border-light: #EAECEF;      /* 質感細邊框 */
-            --star-color: #FFB800;        /* 評價金黃色 */
-            --shadow-sm: 0 4px 14px rgba(184, 29, 36, 0.05);
-            --shadow-md: 0 10px 30px rgba(17, 30, 56, 0.08);
-            --shadow-lg: 0 20px 50px rgba(17, 30, 56, 0.14);
+            --shadow-sm: 0 4px 12px rgba(184, 29, 36, 0.04);
+            --shadow-md: 0 10px 30px rgba(17, 30, 56, 0.06);
+            --shadow-lg: 0 20px 50px rgba(17, 30, 56, 0.12);
             --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -50,7 +49,7 @@
             font-family: 'Noto Sans TC', sans-serif;
             background-color: var(--bg-light);
             color: var(--text-dark);
-            line-height: 1.7;
+            line-height: 1.75;
             overflow-x: hidden;
         }
 
@@ -66,40 +65,24 @@
             transition: var(--transition);
         }
 
-        /* -------------------------------------------------------------
-           明光風格巧思：微動畫 Keyframes (Micro-Animations)
-        ------------------------------------------------------------- */
-        @keyframes floatGentle {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-7px); }
+        /* 微動畫巧思 (Micro Animations) */
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(184, 29, 36, 0.4); }
+            70% { box-shadow: 0 0 0 12px rgba(184, 29, 36, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(184, 29, 36, 0); }
         }
 
-        @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(184, 29, 36, 0.4); }
-            50% { box-shadow: 0 0 0 14px rgba(184, 29, 36, 0); }
+        .pulse-btn {
+            animation: pulse-glow 2.2s infinite;
         }
 
-        @keyframes badgeBounce {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
+        @keyframes badge-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(16px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .animate-float {
-            animation: floatGentle 4s ease-in-out infinite;
-        }
-
-        .animate-pulse {
-            animation: pulseGlow 2.5s infinite;
-        }
-
-        .animate-badge {
-            display: inline-block;
-            animation: badgeBounce 3s infinite ease-in-out;
+        .floating-badge {
+            animation: badge-float 3s ease-in-out infinite;
         }
 
         /* -------------------------------------------------------------
@@ -107,7 +90,7 @@
         ------------------------------------------------------------- */
         .header-container {
             background-color: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(12px);
+            backdrop-filter: blur(10px);
             box-shadow: 0 2px 20px rgba(0,0,0,0.04);
             position: sticky;
             top: 0;
@@ -118,7 +101,7 @@
         header {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 16px 4%;
+            padding: 18px 4%;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -144,14 +127,13 @@
             color: white;
             width: 42px;
             height: 42px;
-            border-radius: 10px;
+            border-radius: 8px;
             display: flex;
             justify-content: center;
             align-items: center;
             font-weight: 900;
             font-size: 22px;
             letter-spacing: 1px;
-            box-shadow: 0 4px 10px rgba(184, 29, 36, 0.25);
         }
 
         .logo-text h1 {
@@ -165,7 +147,7 @@
         .logo-text p {
             font-size: 11px;
             color: var(--primary-red);
-            font-weight: 600;
+            font-weight: 500;
             letter-spacing: 2px;
             text-transform: uppercase;
         }
@@ -173,12 +155,12 @@
         nav {
             display: flex;
             align-items: center;
-            gap: 36px;
+            gap: 40px;
         }
 
         .nav-menu {
             display: flex;
-            gap: 28px;
+            gap: 32px;
             list-style: none;
         }
 
@@ -215,19 +197,17 @@
         .header-cta {
             background-color: var(--primary-red);
             color: white !important;
-            padding: 12px 26px;
+            padding: 12px 28px;
             border-radius: 50px;
             font-weight: 700;
             font-size: 14px;
             box-shadow: 0 4px 15px rgba(184, 29, 36, 0.2);
             white-space: nowrap;
-            transition: var(--transition);
         }
 
         .header-cta:hover {
             background-color: var(--primary-darkred);
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(184, 29, 36, 0.35);
         }
 
         .menu-toggle {
@@ -265,11 +245,16 @@
         ------------------------------------------------------------- */
         .page-view {
             display: none;
-            animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .page-view.active-view {
             display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .section-header {
@@ -283,26 +268,26 @@
             color: var(--primary-red);
             font-weight: 700;
             font-size: 13px;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
             text-transform: uppercase;
             display: inline-block;
             margin-bottom: 12px;
-            background-color: rgba(184, 29, 36, 0.08);
-            padding: 5px 18px;
+            background-color: rgba(184, 29, 36, 0.06);
+            padding: 4px 16px;
             border-radius: 50px;
         }
 
         .section-header h2 {
-            font-size: 34px;
-            font-weight: 800;
+            font-size: 36px;
+            font-weight: 700;
             color: var(--secondary-navy);
-            margin-bottom: 14px;
-            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
         }
 
         .section-header p {
             color: var(--text-muted);
-            font-size: 15px;
+            font-size: 16px;
         }
 
         .subpage-banner-container {
@@ -311,7 +296,7 @@
             border-radius: 16px;
             overflow: hidden;
             box-shadow: var(--shadow-md);
-            height: 320px;
+            height: 350px;
         }
 
         .subpage-banner-img {
@@ -324,8 +309,8 @@
            廣告傳單輪播區塊 (Ad Flyers Carousel)
         ------------------------------------------------------------- */
         .flyer-carousel-section {
-            background-color: #F4F6F8;
-            padding: 60px 4%;
+            background-color: #F8FAF9;
+            padding: 70px 4%;
             border-bottom: 1px solid var(--border-light);
         }
 
@@ -337,7 +322,7 @@
             border-radius: 16px;
             box-shadow: var(--shadow-md);
             background: white;
-            padding: 28px 16px;
+            padding: 30px 20px;
         }
 
         .carousel-track-container {
@@ -365,13 +350,13 @@
         }
 
         .carousel-card:hover {
-            transform: translateY(-6px);
+            transform: translateY(-5px);
             box-shadow: var(--shadow-md);
         }
 
         .carousel-card-img {
             width: 100%;
-            height: 260px;
+            height: 280px;
             object-fit: cover;
             background-color: #EEE;
         }
@@ -396,7 +381,7 @@
             border: 1px solid var(--primary-red);
             padding: 6px 16px;
             border-radius: 20px;
-            margin-top: 4px;
+            margin-top: 6px;
             transition: var(--transition);
         }
 
@@ -419,7 +404,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 18px;
+            font-size: 20px;
             color: var(--secondary-navy);
             box-shadow: var(--shadow-sm);
             transition: var(--transition);
@@ -438,7 +423,7 @@
             display: flex;
             justify-content: center;
             gap: 8px;
-            margin-top: 18px;
+            margin-top: 20px;
         }
 
         .dot {
@@ -460,53 +445,47 @@
            4. 分頁內容：首頁 (Home View)
         ------------------------------------------------------------- */
         .hero-section {
-            background: linear-gradient(135deg, rgba(17, 30, 56, 0.92) 30%, rgba(138, 18, 24, 0.45) 100%), 
+            background: linear-gradient(135deg, rgba(17, 30, 56, 0.95) 30%, rgba(138, 18, 24, 0.4) 100%), 
                         url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1920&q=80') center/cover;
             color: white;
-            padding: 120px 4% 150px;
+            padding: 140px 4% 160px;
             text-align: center;
             position: relative;
         }
 
         .hero-inner {
-            max-width: 950px;
+            max-width: 1000px;
             margin: 0 auto;
         }
 
         .hero-tag {
             color: var(--accent-gold);
             font-weight: 700;
-            font-size: 15px;
-            letter-spacing: 3px;
-            margin-bottom: 20px;
-            background: rgba(212, 175, 55, 0.15);
-            display: inline-block;
-            padding: 6px 20px;
-            border-radius: 30px;
-            border: 1px solid rgba(212, 175, 55, 0.3);
+            font-size: 16px;
+            letter-spacing: 4px;
+            margin-bottom: 24px;
         }
 
         .hero-inner h2 {
-            font-size: 50px;
+            font-size: 56px;
             font-weight: 900;
-            line-height: 1.35;
-            margin-bottom: 24px;
-            letter-spacing: 1px;
+            line-height: 1.3;
+            margin-bottom: 28px;
+            letter-spacing: 2px;
         }
 
         .hero-inner p {
-            font-size: 17px;
-            color: rgba(255,255,255,0.9);
-            max-width: 720px;
-            margin: 0 auto 40px;
+            font-size: 18px;
+            color: rgba(255,255,255,0.85);
+            max-width: 750px;
+            margin: 0 auto 48px;
             font-weight: 300;
-            line-height: 1.8;
         }
 
         .hero-buttons {
             display: flex;
             justify-content: center;
-            gap: 18px;
+            gap: 20px;
         }
 
         .btn-primary {
@@ -515,27 +494,25 @@
             padding: 16px 36px;
             font-weight: 700;
             border-radius: 50px;
-            box-shadow: 0 6px 20px rgba(184,29,36,0.35);
+            box-shadow: 0 4px 15px rgba(184,29,36,0.3);
         }
 
         .btn-primary:hover {
             background-color: var(--primary-darkred);
-            transform: translateY(-3px);
+            transform: translateY(-2px);
         }
 
         .btn-secondary {
-            border: 2px solid rgba(255,255,255,0.5);
+            border: 2px solid rgba(255,255,255,0.4);
             color: white;
-            padding: 14px 32px;
+            padding: 14px 34px;
             font-weight: 700;
             border-radius: 50px;
-            backdrop-filter: blur(5px);
         }
 
         .btn-secondary:hover {
-            background-color: rgba(255,255,255,0.15);
+            background-color: rgba(255,255,255,0.1);
             border-color: white;
-            transform: translateY(-2px);
         }
 
         .stats-bar {
@@ -544,7 +521,7 @@
             background: white;
             border-radius: 16px;
             box-shadow: var(--shadow-lg);
-            padding: 36px;
+            padding: 40px;
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             text-align: center;
@@ -554,7 +531,6 @@
 
         .stat-item {
             border-right: 1px solid var(--border-light);
-            padding: 0 10px;
         }
 
         .stat-item:last-child {
@@ -562,11 +538,11 @@
         }
 
         .stat-number {
-            font-size: 38px;
+            font-size: 40px;
             font-weight: 900;
             color: var(--primary-red);
             line-height: 1.2;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
         }
 
         .stat-label {
@@ -576,7 +552,7 @@
         }
 
         .pillars-section {
-            padding: 90px 4%;
+            padding: 100px 4%;
             max-width: 1400px;
             margin: 0 auto;
         }
@@ -584,13 +560,13 @@
         .pillars-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
+            gap: 32px;
         }
 
         .pillar-card {
             background: var(--bg-card);
-            border-radius: 14px;
-            padding: 32px 26px;
+            border-radius: 12px;
+            padding: 36px 28px;
             box-shadow: var(--shadow-sm);
             border: 1px solid var(--border-light);
             transition: var(--transition);
@@ -601,52 +577,46 @@
         .pillar-card:hover {
             transform: translateY(-8px);
             box-shadow: var(--shadow-md);
-            border-color: rgba(184, 29, 36, 0.25);
+            border-color: rgba(184, 29, 36, 0.2);
         }
 
         .pillar-img-wrap {
             width: 100%;
-            height: 170px;
-            border-radius: 10px;
+            height: 180px;
+            border-radius: 8px;
             overflow: hidden;
-            margin-bottom: 22px;
+            margin-bottom: 24px;
         }
 
         .pillar-img-wrap img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: var(--transition);
-        }
-
-        .pillar-card:hover .pillar-img-wrap img {
-            transform: scale(1.05);
         }
 
         .pillar-card h3 {
-            font-size: 20px;
+            font-size: 22px;
             color: var(--secondary-navy);
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             font-weight: 700;
         }
 
         .pillar-card p {
             color: var(--text-muted);
-            font-size: 14px;
-            line-height: 1.7;
+            font-size: 15px;
         }
 
         .quick-nav-section {
-            background-color: #F4F2EF;
-            padding: 90px 4%;
+            background-color: #F5F2F0;
+            padding: 100px 4%;
         }
 
         .quick-grid {
             max-width: 1400px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
-            gap: 32px;
+            grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+            gap: 40px;
         }
 
         .quick-box {
@@ -656,11 +626,10 @@
             box-shadow: var(--shadow-sm);
             display: flex;
             transition: var(--transition);
-            border: 1px solid rgba(0,0,0,0.03);
         }
 
         .quick-box:hover {
-            transform: translateY(-6px);
+            transform: scale(1.02);
             box-shadow: var(--shadow-md);
         }
 
@@ -672,40 +641,172 @@
 
         .quick-content {
             width: 60%;
-            padding: 32px;
+            padding: 40px;
             display: flex;
             flex-direction: column;
             justify-content: center;
         }
 
         .quick-content h3 {
-            font-size: 22px;
+            font-size: 24px;
             color: var(--secondary-navy);
-            margin-bottom: 10px;
-            font-weight: 700;
+            margin-bottom: 12px;
         }
 
         .quick-content p {
             color: var(--text-muted);
             font-size: 14px;
-            margin-bottom: 20px;
-            line-height: 1.6;
+            margin-bottom: 24px;
         }
 
         .quick-link {
             color: var(--primary-red);
             font-weight: 700;
-            font-size: 14px;
+            font-size: 15px;
             display: flex;
             align-items: center;
             gap: 6px;
         }
 
         /* -------------------------------------------------------------
-           5. 分頁內容：國小專區 (Elementary View)
+           5. 常見問題解答區塊 (FAQ Accordion Section)
+        ------------------------------------------------------------- */
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto 60px;
+        }
+
+        .faq-item {
+            background: white;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            border-color: rgba(184, 29, 36, 0.3);
+        }
+
+        .faq-question {
+            padding: 22px 28px;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--secondary-navy);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .faq-icon {
+            font-size: 20px;
+            transition: transform 0.3s ease;
+            color: var(--primary-red);
+            font-weight: bold;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 28px;
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.8;
+            background-color: #FAFBFD;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 250px;
+            padding: 16px 28px 24px 28px;
+            border-top: 1px dashed var(--border-light);
+        }
+
+        /* -------------------------------------------------------------
+           6. 仿真短版家長口碑樣式 (Parents Review Grid)
+        ------------------------------------------------------------- */
+        .testimonial-grid-short {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .testi-card-short {
+            background: white;
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .testi-card-short:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(184, 29, 36, 0.25);
+        }
+
+        .testi-header-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .testi-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(184, 29, 36, 0.08);
+            color: var(--primary-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .testi-stars {
+            color: #FFC107;
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+
+        .testi-tag {
+            display: inline-block;
+            font-size: 12px;
+            background: #F1F5F9;
+            color: var(--secondary-navy);
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .testi-short-text {
+            font-size: 14px;
+            color: var(--text-dark);
+            line-height: 1.7;
+            margin-top: 8px;
+        }
+
+        /* -------------------------------------------------------------
+           7. 分頁內容：國小專區 (Elementary View)
         ------------------------------------------------------------- */
         .detail-page-padding {
-            padding: 70px 4% 90px;
+            padding: 80px 4% 100px;
             max-width: 1400px;
             margin: 0 auto;
         }
@@ -714,16 +815,16 @@
             background: white;
             border-radius: 16px;
             border: 1px solid var(--border-light);
-            padding: 44px;
-            margin-bottom: 40px;
+            padding: 50px;
+            margin-bottom: 50px;
             box-shadow: var(--shadow-sm);
         }
 
         .course-title-tag {
-            font-size: 26px;
+            font-size: 28px;
             color: var(--secondary-navy);
             font-weight: 700;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
             border-left: 5px solid var(--primary-red);
             padding-left: 16px;
             display: flex;
@@ -732,17 +833,17 @@
         }
 
         .course-subtitle {
-            font-size: 15px;
+            font-size: 16px;
             color: var(--text-muted);
-            margin-bottom: 28px;
+            margin-bottom: 32px;
             max-width: 900px;
         }
 
         .info-table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 24px;
-            font-size: 14px;
+            margin-bottom: 30px;
+            font-size: 15px;
         }
 
         .info-table th {
@@ -750,12 +851,12 @@
             color: white;
             font-weight: 700;
             text-align: left;
-            padding: 14px 18px;
+            padding: 16px 20px;
             border: 1px solid var(--secondary-navy);
         }
 
         .info-table td {
-            padding: 14px 18px;
+            padding: 16px 20px;
             border: 1px solid var(--border-light);
             color: var(--text-dark);
         }
@@ -771,14 +872,14 @@
 
         .feature-bullet-list {
             list-style: none;
-            margin-top: 20px;
+            margin-top: 24px;
         }
 
         .feature-bullet-list li {
             position: relative;
-            padding-left: 26px;
-            margin-bottom: 12px;
-            font-size: 14px;
+            padding-left: 28px;
+            margin-bottom: 14px;
+            font-size: 15px;
             color: var(--text-dark);
         }
 
@@ -788,62 +889,56 @@
             left: 0;
             color: var(--primary-red);
             font-weight: 900;
-            font-size: 15px;
+            font-size: 16px;
         }
 
         /* -------------------------------------------------------------
-           6. 分頁內容：國中與高中專區 (Junior / Senior High View)
+           8. 分頁內容：國中與高中專區 (Junior / Senior High View)
         ------------------------------------------------------------- */
         .grid-two-col {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 32px;
-            margin-bottom: 32px;
+            gap: 40px;
+            margin-bottom: 40px;
         }
 
         .timeline-box {
             background: #FAF8F7;
             border-radius: 12px;
-            padding: 26px;
+            padding: 30px;
             border-left: 4px solid var(--primary-red);
         }
 
         .timeline-box h4 {
-            font-size: 17px;
+            font-size: 18px;
             color: var(--secondary-navy);
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             font-weight: 700;
         }
 
         /* -------------------------------------------------------------
-           7. 分頁內容：SESS 一對一教學 (SESS One-on-One View)
+           9. 分頁內容：SESS 一對一教學 (SESS One-on-One View)
         ------------------------------------------------------------- */
         .sess-flow-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 20px;
-            margin: 40px 0;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin: 50px 0;
         }
 
         .flow-step {
             background: white;
             border: 1px solid var(--border-light);
             border-radius: 12px;
-            padding: 26px;
+            padding: 30px;
             text-align: center;
             position: relative;
             box-shadow: var(--shadow-sm);
-            transition: var(--transition);
-        }
-
-        .flow-step:hover {
-            transform: translateY(-5px);
-            border-color: rgba(184, 29, 36, 0.3);
         }
 
         .flow-step-num {
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
             background: var(--primary-red);
             color: white;
             border-radius: 50%;
@@ -851,138 +946,28 @@
             justify-content: center;
             align-items: center;
             font-weight: 700;
-            margin: 0 auto 16px;
-            font-size: 14px;
+            margin: 0 auto 20px;
         }
 
         .flow-step h4 {
-            font-size: 17px;
+            font-size: 18px;
             color: var(--secondary-navy);
-            margin-bottom: 10px;
-        }
-
-        .flow-step p {
-            font-size: 13px;
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-
-        /* -------------------------------------------------------------
-           8. 明光風格優化：家長口碑專區 (Feedback View - Enhanced)
-        ------------------------------------------------------------- */
-        .testimonial-stats-banner {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            margin-bottom: 40px;
-            flex-wrap: wrap;
-        }
-
-        .testi-stat-chip {
-            background: white;
-            border: 1px solid var(--border-light);
-            padding: 10px 22px;
-            border-radius: 30px;
-            font-size: 14px;
-            color: var(--secondary-navy);
-            font-weight: 600;
-            box-shadow: var(--shadow-sm);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .testimonial-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-            gap: 24px;
-        }
-
-        .testi-card {
-            background: white;
-            border: 1px solid var(--border-light);
-            border-radius: 16px;
-            padding: 28px;
-            box-shadow: var(--shadow-sm);
-            transition: var(--transition);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-        }
-
-        .testi-card:hover {
-            transform: translateY(-6px);
-            box-shadow: var(--shadow-md);
-            border-color: rgba(184, 29, 36, 0.25);
-        }
-
-        .testi-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 14px;
-        }
-
-        .testi-avatar {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background-color: rgba(184, 29, 36, 0.1);
-            color: var(--primary-red);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-weight: 700;
-            font-size: 16px;
-        }
-
-        .testi-stars {
-            color: var(--star-color);
-            font-size: 14px;
-            letter-spacing: 2px;
-        }
-
-        .testi-meta h5 {
-            font-size: 16px;
-            color: var(--secondary-navy);
-            font-weight: 700;
-        }
-
-        .testi-meta p {
-            font-size: 12px;
-            color: var(--primary-red);
-            font-weight: 600;
-            margin-top: 2px;
-        }
-
-        .testi-tag {
-            display: inline-block;
-            background-color: #F3F4F6;
-            color: var(--text-muted);
-            font-size: 12px;
-            font-weight: 600;
-            padding: 3px 10px;
-            border-radius: 12px;
-            margin-top: 10px;
             margin-bottom: 12px;
         }
 
-        .testi-text {
+        .flow-step p {
             font-size: 14px;
-            color: #333;
-            line-height: 1.65;
-            font-weight: 400;
+            color: var(--text-muted);
         }
 
         /* -------------------------------------------------------------
-           9. 分頁內容：關於分校與諮詢 (Branches View)
+           10. 分頁內容：關於分校與諮詢 (Branches View)
         ------------------------------------------------------------- */
         .branch-card-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 32px;
-            margin-bottom: 50px;
+            gap: 40px;
+            margin-bottom: 60px;
         }
 
         .branch-detail-box {
@@ -995,7 +980,7 @@
 
         .branch-header-img {
             width: 100%;
-            height: 200px;
+            height: 220px;
             overflow: hidden;
         }
 
@@ -1008,38 +993,38 @@
         .branch-header-banner {
             background: var(--secondary-navy);
             color: white;
-            padding: 20px 28px;
+            padding: 24px 32px;
         }
 
         .branch-header-banner h3 {
-            font-size: 20px;
-            margin-bottom: 4px;
+            font-size: 22px;
+            margin-bottom: 6px;
         }
 
         .branch-header-banner p {
-            color: rgba(255,255,255,0.75);
-            font-size: 13px;
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
         }
 
         .branch-body-content {
-            padding: 28px;
+            padding: 32px;
         }
 
         .info-row {
             display: flex;
-            margin-bottom: 16px;
-            font-size: 14px;
+            margin-bottom: 18px;
+            font-size: 15px;
         }
 
         .info-row-label {
-            width: 90px;
+            width: 100px;
             font-weight: 700;
             color: var(--secondary-navy);
             flex-shrink: 0;
         }
 
         .info-row-value {
-            width: calc(100% - 90px);
+            width: calc(100% - 100px);
             color: var(--text-dark);
         }
 
@@ -1049,21 +1034,21 @@
             background: white;
             border-radius: 16px;
             border: 1px solid var(--border-light);
-            padding: 44px;
+            padding: 50px;
             box-shadow: var(--shadow-lg);
         }
 
         .form-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-            margin-bottom: 24px;
+            gap: 24px;
+            margin-bottom: 30px;
         }
 
         .form-group {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
         }
 
         .form-group.full-width {
@@ -1071,16 +1056,16 @@
         }
 
         .form-group label {
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 700;
             color: var(--secondary-navy);
         }
 
         .form-group input, .form-group select, .form-group textarea {
             border: 1px solid #D1D5DB;
-            padding: 11px 15px;
+            padding: 12px 16px;
             border-radius: 8px;
-            font-size: 14px;
+            font-size: 15px;
             transition: var(--transition);
         }
 
@@ -1093,13 +1078,13 @@
             background-color: var(--primary-red);
             color: white;
             border: none;
-            padding: 15px 36px;
-            font-size: 15px;
+            padding: 16px 40px;
+            font-size: 16px;
             font-weight: 700;
             border-radius: 50px;
             cursor: pointer;
             width: 100%;
-            box-shadow: 0 4px 15px rgba(184,29,36,0.25);
+            box-shadow: 0 4px 15px rgba(184,29,36,0.2);
             transition: var(--transition);
         }
 
@@ -1109,47 +1094,47 @@
         }
 
         /* -------------------------------------------------------------
-           10. 常駐聯絡與高級頁尾 (Floating Elements & Footer)
+           11. 常駐聯絡與高級頁尾 (Floating Elements & Footer)
         ------------------------------------------------------------- */
         .floating-action-container {
             position: fixed;
-            bottom: 30px;
-            right: 30px;
+            bottom: 40px;
+            right: 40px;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 16px;
             z-index: 999;
         }
 
         .float-btn {
-            width: 58px;
-            height: 58px;
+            width: 60px;
+            height: 60px;
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
             color: white;
             font-weight: 700;
-            font-size: 12px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+            font-size: 13px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
             text-align: center;
-            line-height: 1.25;
+            line-height: 1.2;
             transition: var(--transition);
         }
 
         .float-ig { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
-        .float-ig:hover { transform: scale(1.1); }
+        .float-ig:hover { transform: scale(1.08); }
         .float-fb { background-color: #1877F2; }
-        .float-fb:hover { transform: scale(1.1); }
+        .float-fb:hover { transform: scale(1.08); }
         .float-line { background-color: #06C755; }
-        .float-line:hover { transform: scale(1.1); }
+        .float-line:hover { transform: scale(1.08); }
         .float-phone { background-color: var(--primary-red); }
-        .float-phone:hover { transform: scale(1.1); }
+        .float-phone:hover { transform: scale(1.08); }
 
         footer {
             background-color: var(--secondary-navy);
-            color: rgba(255,255,255,0.75);
-            padding: 70px 4% 36px;
+            color: rgba(255,255,255,0.7);
+            padding: 80px 4% 40px;
             border-top: 5px solid var(--primary-red);
         }
 
@@ -1158,27 +1143,26 @@
             margin: 0 auto;
             display: grid;
             grid-template-columns: 2fr repeat(4, 1fr);
-            gap: 36px;
-            margin-bottom: 50px;
+            gap: 40px;
+            margin-bottom: 60px;
         }
 
         .footer-brand h3 {
             color: white;
-            font-size: 22px;
-            margin-bottom: 14px;
+            font-size: 24px;
+            margin-bottom: 16px;
         }
 
         .footer-brand p {
-            font-size: 13px;
+            font-size: 14px;
             max-width: 320px;
-            margin-bottom: 18px;
-            line-height: 1.7;
+            margin-bottom: 20px;
         }
 
         .footer-col h4 {
             color: white;
-            font-size: 15px;
-            margin-bottom: 20px;
+            font-size: 16px;
+            margin-bottom: 24px;
             position: relative;
             padding-bottom: 8px;
         }
@@ -1188,7 +1172,7 @@
             position: absolute;
             bottom: 0;
             left: 0;
-            width: 28px;
+            width: 30px;
             height: 2px;
             background-color: var(--primary-red);
         }
@@ -1197,11 +1181,11 @@
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
         }
 
         .footer-col ul li a {
-            font-size: 13px;
+            font-size: 14px;
         }
 
         .footer-col ul li a:hover {
@@ -1212,15 +1196,15 @@
         .footer-bottom {
             max-width: 1400px;
             margin: 0 auto;
-            padding-top: 30px;
+            padding-top: 40px;
             border-top: 1px solid rgba(255,255,255,0.1);
             display: flex;
             justify-content: space-between;
-            font-size: 12px;
+            font-size: 13px;
         }
 
         /* -------------------------------------------------------------
-           11. 響應式佈局與 RWD Rules
+           12. 響應式佈局與 iPad / 手機適配 (RWD Rules)
         ------------------------------------------------------------- */
         @media (max-width: 1024px) {
             .menu-toggle { display: flex; }
@@ -1236,58 +1220,58 @@
                 flex-direction: column;
                 justify-content: flex-start;
                 align-items: flex-start;
-                padding: 90px 36px;
-                gap: 28px;
+                padding: 100px 40px;
+                gap: 30px;
                 transition: var(--transition);
                 z-index: 1050;
             }
 
             header nav.active { right: 0; }
-            .nav-menu { flex-direction: column; gap: 18px; width: 100%; }
-            .nav-menu li a { font-size: 17px; display: block; width: 100%; }
+            .nav-menu { flex-direction: column; gap: 20px; width: 100%; }
+            .nav-menu li a { font-size: 18px; display: block; width: 100%; }
             .header-cta { width: 100%; text-align: center; }
 
-            .hero-inner h2 { font-size: 38px; }
-            .hero-inner p { font-size: 15px; }
+            .hero-inner h2 { font-size: 42px; }
+            .hero-inner p { font-size: 16px; }
 
-            .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: -40px; }
+            .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: -40px; }
             .stat-item { border-right: none; }
             
             .carousel-card { min-width: calc(50% - 10px); }
 
             .quick-grid { grid-template-columns: 1fr; }
             .grid-two-col { grid-template-columns: 1fr; }
-            .testimonial-grid { grid-template-columns: 1fr; }
+            .testimonial-grid-short { grid-template-columns: 1fr; }
             .footer-grid { grid-template-columns: 1fr; }
-            .subpage-banner-container { height: 220px; }
+            .subpage-banner-container { height: 240px; }
         }
 
         @media (max-width: 768px) {
-            .hero-section { padding: 90px 4% 110px; }
-            .hero-inner h2 { font-size: 28px; }
-            .stats-bar { grid-template-columns: 1fr; padding: 20px; }
+            .hero-section { padding: 100px 4% 120px; }
+            .hero-inner h2 { font-size: 32px; }
+            .stats-bar { grid-template-columns: 1fr; padding: 24px; }
             
             .carousel-card { min-width: 100%; }
 
-            .section-header h2 { font-size: 26px; }
-            .course-layout-box { padding: 20px; }
-            .course-title-tag { font-size: 19px; flex-direction: column; align-items: flex-start; gap: 8px; }
+            .section-header h2 { font-size: 28px; }
+            .course-layout-box { padding: 24px; }
+            .course-title-tag { font-size: 20px; flex-direction: column; align-items: flex-start; gap: 8px; }
             
-            .appointment-form-container { padding: 20px; }
+            .appointment-form-container { padding: 24px; }
             .form-grid { grid-template-columns: 1fr; }
             .form-group.full-width { grid-column: span 1; }
             
             .info-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
             
             .quick-box { flex-direction: column; }
-            .quick-img { width: 100%; height: 180px; }
-            .quick-content { width: 100%; padding: 20px; }
+            .quick-img { width: 100%; height: 200px; }
+            .quick-content { width: 100%; padding: 24px; }
 
             .floating-action-container { bottom: 20px; right: 20px; }
-            .float-btn { width: 48px; height: 48px; font-size: 11px; }
+            .float-btn { width: 50px; height: 50px; font-size: 11px; }
 
-            .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
-            .subpage-banner-container { height: 160px; }
+            .footer-bottom { flex-direction: column; gap: 15px; text-align: center; }
+            .subpage-banner-container { height: 180px; }
         }
     </style>
 </head>
@@ -1318,7 +1302,7 @@
                     <li class="nav-item" data-target="feedback"><a href="#feedback">家長口碑</a></li>
                     <li class="nav-item" data-target="branches"><a href="#branches">分校諮詢</a></li>
                 </ul>
-                <a href="https://docs.google.com/forms/d/1GCgxCbQr7yKA2WN-SJNl5UpskzaWBJqP1b-l2eOwheo/viewform" target="_blank" class="header-cta animate-pulse">預約7天免費試聽</a>
+                <a href="https://docs.google.com/forms/d/1GCgxCbQr7yKA2WN-SJNl5UpskzaWBJqP1b-l2eOwheo/viewform" target="_blank" class="header-cta pulse-btn">預約7天免費試聽</a>
             </nav>
         </header>
     </div>
@@ -1329,11 +1313,11 @@
     <main id="home" class="page-view active-view">
         <section class="hero-section">
             <div class="hero-inner">
-                <span class="hero-tag animate-badge">TAIPEI NEIHU · 頂級一對一與精緻私塾</span>
-                <h2>客製化的專屬學習地圖<br>陪孩子看見真正的進步與自信</h2>
-                <p>擺脫傳統流水線式的大班集體教學。東德教育導入獨家 SESS 精密診斷系統，為每個孩子量身打造最適合的學習節奏與解題思考模式。</p>
+                <p class="hero-tag floating-badge">TAIPEI NEIHU · 頂級私塾教育首選</p>
+                <h2>客製化的專屬補習服務<br>是面對混亂教改的唯一選擇</h2>
+                <p>拒絕流水線式的集體教學。東德教育集團導入獨家 SESS 精密診斷系統，為每位孩子建立專屬學習地圖，對症下藥解決段考與大考痛點，陪孩子一起看見進步。</p>
                 <div class="hero-buttons">
-                    <a href="https://docs.google.com/forms/d/1GCgxCbQr7yKA2WN-SJNl5UpskzaWBJqP1b-l2eOwheo/viewform" target="_blank" class="btn-primary animate-pulse">免費試讀 7 天 / 預約學力診斷</a>
+                    <a href="https://docs.google.com/forms/d/1GCgxCbQr7yKA2WN-SJNl5UpskzaWBJqP1b-l2eOwheo/viewform" target="_blank" class="btn-primary pulse-btn">免費試讀七天 / 預約診斷</a>
                     <a href="#sess" class="btn-secondary" onclick="switchView('sess')">了解一對一機制</a>
                 </div>
             </div>
@@ -1341,10 +1325,10 @@
 
         <!-- 廣告單與最新招生傳單輪播區塊 -->
         <section class="flyer-carousel-section">
-            <div class="section-header" style="margin-bottom: 20px;">
-                <span class="section-badge animate-badge">RECENT PROMOTIONS</span>
-                <h2>最新熱門活動與專班招生</h2>
-                <p>左右滑動查看最新各學段特訓講座與招生傳單，點擊可開啟詳細介紹。</p>
+            <div class="section-header" style="margin-bottom: 24px;">
+                <span class="section-badge floating-badge">RECENT PROMOTIONS</span>
+                <h2>最新熱門活動</h2>
+                <p>左右滑動查看最新各學段招生單與特訓講座，點擊可直接開啟高清傳單介紹。</p>
             </div>
 
             <div class="carousel-wrapper">
@@ -1352,16 +1336,16 @@
                 <div class="carousel-track-container">
                     <div class="carousel-track" id="carouselTrack">
 
-                        <!-- 卡片 1 -->
+                        <!-- 卡片 1：資優數學衝刺 -->
                         <div class="carousel-card">
                             <img src="https://i.pinimg.com/736x/3e/80/68/3e8068ee14de45b3603c472343cd9983.jpg" alt="資優數學衝刺" class="carousel-card-img">
                             <div class="carousel-card-body">
-                                <h4>資優數學衝刺班</h4>
+                                <h4>資優數學衝刺</h4>
                                 <a href="https://i.pinimg.com/736x/3e/80/68/3e8068ee14de45b3603c472343cd9983.jpg" target="_blank" rel="noopener noreferrer" class="carousel-card-btn">詳細資訊 ➔</a>
                             </div>
                         </div>
 
-                        <!-- 卡片 2 -->
+                        <!-- 卡片 2：數學致勝夏令營 -->
                         <div class="carousel-card">
                             <img src="https://i.pinimg.com/736x/95/3e/00/953e00ed943fc0ed7852fde30f50878e.jpg" alt="數學致勝夏令營" class="carousel-card-img">
                             <div class="carousel-card-body">
@@ -1370,7 +1354,7 @@
                             </div>
                         </div>
 
-                        <!-- 卡片 3 -->
+                        <!-- 卡片 3：SESS 一對一個別指導 -->
                         <div class="carousel-card">
                             <img src="https://i.pinimg.com/736x/3d/49/bd/3d49bd90f92142a7b1241a52a23a2f82.jpg" alt="SESS 一對一個別指導" class="carousel-card-img">
                             <div class="carousel-card-body">
@@ -1379,7 +1363,7 @@
                             </div>
                         </div>
 
-                        <!-- 卡片 4 -->
+                        <!-- 卡片 4：報名搶先抽好禮 -->
                         <div class="carousel-card">
                             <img src="https://i.pinimg.com/736x/d9/0f/6d/d90f6df1e4c4bf11307ae2e5bd306f83.jpg" alt="報名搶先抽好禮" class="carousel-card-img">
                             <div class="carousel-card-body">
@@ -1388,21 +1372,48 @@
                             </div>
                         </div>
 
-                        <!-- 卡片 5 -->
+                        <!-- 卡片 5：免費試讀7日體驗 -->
                         <div class="carousel-card">
                             <img src="https://i.pinimg.com/736x/2e/bc/f8/2ebcf8040b3828f1498595fedfb86f8e.jpg" alt="免費試讀7日體驗" class="carousel-card-img">
                             <div class="carousel-card-body">
-                                <h4>免費試讀 7 日體驗</h4>
+                                <h4>免費試讀7日體驗</h4>
                                 <a href="https://i.pinimg.com/736x/2e/bc/f8/2ebcf8040b3828f1498595fedfb86f8e.jpg" target="_blank" rel="noopener noreferrer" class="carousel-card-btn">詳細資訊 ➔</a>
                             </div>
                         </div>
 
-                        <!-- 卡片 6 -->
+                        <!-- 卡片 6：國小正英美語夏令營 -->
                         <div class="carousel-card">
                             <img src="https://i.pinimg.com/736x/b6/46/98/b6469886ec0b72043d87953b7c29e915.jpg" alt="國小正英美語夏令營" class="carousel-card-img">
                             <div class="carousel-card-body">
                                 <h4>國小正英美語夏令營</h4>
                                 <a href="https://i.pinimg.com/736x/b6/46/98/b6469886ec0b72043d87953b7c29e915.jpg" target="_blank" rel="noopener noreferrer" class="carousel-card-btn">詳細資訊 ➔</a>
+                            </div>
+                        </div>
+
+                        <!-- 卡片 7：108課綱素養題型講座 -->
+                        <div class="carousel-card">
+                            <img src="https://i.pinimg.com/736x/fa/f0/d1/faf0d12bb526e1db502bc527a0bb0066.jpg" alt="108課綱素養題型講座" class="carousel-card-img">
+                            <div class="carousel-card-body">
+                                <h4>108課綱素養題型講座</h4>
+                                <a href="https://i.pinimg.com/736x/fa/f0/d1/faf0d12bb526e1db502bc527a0bb0066.jpg" target="_blank" rel="noopener noreferrer" class="carousel-card-btn">詳細資訊 ➔</a>
+                            </div>
+                        </div>
+
+                        <!-- 卡片 8：轉班學費全額吸收 -->
+                        <div class="carousel-card">
+                            <img src="https://i.pinimg.com/736x/0a/66/d9/0a66d949d8fd3db7788febfdbce17eb7.jpg" alt="轉班學費全額吸收" class="carousel-card-img">
+                            <div class="carousel-card-body">
+                                <h4>轉班學費全額吸收</h4>
+                                <a href="https://i.pinimg.com/736x/0a/66/d9/0a66d949d8fd3db7788febfdbce17eb7.jpg" target="_blank" rel="noopener noreferrer" class="carousel-card-btn">詳細資訊 ➔</a>
+                            </div>
+                        </div>
+
+                        <!-- 卡片 9：私中專班 -->
+                        <div class="carousel-card">
+                            <img src="https://i.pinimg.com/736x/0c/43/8e/0c438e9a30c7344c6630ac47ff641ba7.jpg" alt="私中專班" class="carousel-card-img">
+                            <div class="carousel-card-body">
+                                <h4>私中專班</h4>
+                                <a href="https://i.pinimg.com/736x/0c/43/8e/0c438e9a30c7344c6630ac47ff641ba7.jpg" target="_blank" rel="noopener noreferrer" class="carousel-card-btn">詳細資訊 ➔</a>
                             </div>
                         </div>
 
@@ -1420,7 +1431,7 @@
             </div>
             <div class="stat-item">
                 <div class="stat-number">1:1</div>
-                <div class="stat-label">客製化個人弱點追蹤系統</div>
+                <div class="stat-label">客製化大數據錯題本追蹤</div>
             </div>
             <div class="stat-item">
                 <div class="stat-number">A++ / 頂標</div>
@@ -1428,37 +1439,97 @@
             </div>
             <div class="stat-item">
                 <div class="stat-number">100%</div>
-                <div class="stat-label">雙導師追蹤與即時親師聯絡</div>
+                <div class="stat-label">原班頂尖師資與雙導師制度</div>
             </div>
         </section>
 
         <section class="pillars-section">
             <div class="section-header">
-                <span class="section-badge">東德特色</span>
-                <h2>為什麼家長與學生指名東德?</h2>
-                <p>結合一對一適性輔導與小班精準指導，點燃孩子的學習動力。</p>
+                <span class="section-badge">東德核心價值</span>
+                <h2>為什麼家長指名東德?</h2>
+                <p>我們不只教知識，更透過嚴密的管理體系與客製化教材，建構孩子的核心素養與終身學習力。</p>
             </div>
             <div class="pillars-grid">
                 <div class="pillar-card">
                     <div class="pillar-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="精準診斷">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="精準數據分析">
                     </div>
-                    <h3>精準學力診斷</h3>
-                    <p>入班即進行微觀觀念診斷，精準揪出盲點打擊弱項，拒絕無效題海戰術，讀書效率翻倍提升。</p>
+                    <h3>精準大數據診斷</h3>
+                    <p>捨棄傳統題海戰術。學生入班即進行全方位學力微觀診斷，揪出知識核心盲點，僅針對弱項進行封閉式精準打擊，讀書效率加倍提升。</p>
                 </div>
                 <div class="pillar-card">
                     <div class="pillar-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=80" alt="素養教材">
+                        <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=80" alt="優質課綱教材">
                     </div>
-                    <h3>108 課綱素養教材</h3>
-                    <p>研發團隊打造跨領域題庫與圖表整合題型，養成獨立邏輯思維與閱讀理解能力。</p>
+                    <h3>108課綱素養導向教材</h3>
+                    <p>因應最新考題潮流，研發團隊量身打造「跨領域素養題庫」與「新型態混合題組」，擺脫死記硬背，提早培養圖表整合與邏輯推論實力。</p>
                 </div>
                 <div class="pillar-card">
                     <div class="pillar-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=80" alt="雙軌輔導">
+                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=80" alt="雙軌導師">
                     </div>
-                    <h3>雙軌導師課業關懷</h3>
-                    <p>專業講師課堂解惑，專任班導師記錄進度與學習狀況，親師聯繫零距離。</p>
+                    <h3>獨家雙軌導師照護</h3>
+                    <p>每位學生配置「權威講師」進行課業解惑，並搭配「專任導師」進行心理建設、進度控管與家長即時回報，築起最嚴密的防護網。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 常見問題解答 (FAQ 手風琴動態區塊) -->
+        <section style="padding: 60px 4% 80px; background-color: #FAFBFD; border-top: 1px solid var(--border-light);">
+            <div class="section-header">
+                <span class="section-badge floating-badge">FAQ</span>
+                <h2>常見問題解答</h2>
+                <p>快速為您解答關心的試聽、課程與學習規劃等常見問題</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q1. 請問可以先預約免費試聽與診斷嗎？費用怎麼算？</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        完全免費！我們提供 7 天免費試聽體驗與 30 維度學力精密診斷。讓孩子親身體驗課程與師資，確定適合後再做規劃。
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q2. SESS 一對一教學與一般班級有何不同？</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        團體班著重完整體系與同儕氣氛；SESS 一對一則專為特定學科需急速補強、時間緊湊或需要超前拔尖的學生設計，教材與進度100%量身訂製。
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q3. 如果學校段考進度或版本與補習班不同怎麼辦？</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        請不用擔心！東德備有翰林、康軒、南一等全版本客製講義，並由專屬導師針對個別學校進度進行考前一對一加強與輔導。
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q4. 學生平時沒課時可以來補習班自習或問問題嗎？</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        可以！我們設有安靜舒適的專屬 K 書中心，每晚皆安排各科專業輔導助教駐點，學生隨時都能進來讀書與解惑。
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Q5. 若遇到生病或學校活動無法上課，有補課機制嗎？</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        我們提供完善的高清線上課堂補課系統，學生可安排時間至校區自習室補看，或在家線上補課，確保學習進度不中斷。
+                    </div>
                 </div>
             </div>
         </section>
@@ -1466,39 +1537,39 @@
         <section class="quick-nav-section">
             <div class="section-header">
                 <span class="section-badge">課程導覽</span>
-                <h2>全學齡升學進階方案</h2>
-                <p>點選下方卡片深入查看各學段教學計畫表。</p>
+                <h2>全學齡完整升學對接方案</h2>
+                <p>點選下方卡片或上方導覽列，深入查看各學段極高密度的專業教學計畫表與學制拆解。</p>
             </div>
             <div class="quick-grid">
                 <div class="quick-box">
                     <div class="quick-img" style="background-image: url('https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=600&q=80');"></div>
                     <div class="quick-content">
-                        <h3>國小奠基與私中專班</h3>
-                        <p>美語素養思考、資優數學特訓及頂尖私中入學全科衝刺。</p>
+                        <h3>國小全面奠基與私中專班</h3>
+                        <p>平日正英美語精緻引導、資優數學思考特訓，以及針對北部頂尖私中入學考的黃金全科衝刺計畫。</p>
                         <a href="#elementary" class="quick-link" onclick="switchView('elementary')">進入國小專區 ➜</a>
                     </div>
                 </div>
                 <div class="quick-box">
                     <div class="quick-img" style="background-image: url('https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80');"></div>
                     <div class="quick-content">
-                        <h3>國中會考 A++ 戰略班</h3>
-                        <p>穩固進度脈絡，搭配會考地毯式複習與實戰心理特訓。</p>
+                        <h3>國中會考頂尖 A++ 戰略班</h3>
+                        <p>透析國一、國二進度脈絡，國三總複習採取全考點地毯式搜羅，搭配每週模擬考建立實戰心理素質。</p>
                         <a href="#junior" class="quick-link" onclick="switchView('junior')">進入國中專區 ➜</a>
                     </div>
                 </div>
                 <div class="quick-box">
                     <div class="quick-img" style="background-image: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80');"></div>
                     <div class="quick-content">
-                        <h3>高中學測高分突破班</h3>
-                        <p>英數物化高效部署，掌握新制混合題型與學習歷程。</p>
+                        <h3>高中學測新制高分策略班</h3>
+                        <p>面對學測多元題型與學習歷程檔案的雙重壓力，提供英數物化高效超前部署及核心素養歷程指導。</p>
                         <a href="#senior" class="quick-link" onclick="switchView('senior')">進入高中專區 ➜</a>
                     </div>
                 </div>
                 <div class="quick-box">
                     <div class="quick-img" style="background-image: url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80');"></div>
                     <div class="quick-content">
-                        <h3>SESS 客製化一對一</h3>
-                        <p>專屬導師一對一精準對接，為弱項補強或資優超前打造。</p>
+                        <h3>SESS 頂級客製化一對一</h3>
+                        <p>為時間緊湊、特定學科遭遇嚴重瓶頸或極具資優天賦的學子，量身訂製一對一極致效能教學環境。</p>
                         <a href="#sess" class="quick-link" onclick="switchView('sess')">進入一對一專區 ➜</a>
                     </div>
                 </div>
@@ -1512,61 +1583,86 @@
     <div id="elementary" class="page-view detail-page-padding">
         <div class="section-header">
             <span class="section-badge">ELEMENTARY PROGRAM</span>
-            <h2>國小黃金啟蒙與頂尖私中專班</h2>
-            <p>打好數理邏輯與語文基礎，東德陪伴孩子開心學習、扎實進步。</p>
+            <h2>國小黃金啟盟與頂尖私中專班</h2>
+            <p>在混亂的教改洪流中，國小高年級是決定孩子未來數理邏輯與語文廣度的分水嶺。東德採取超前部署策略，穩紮穩打。</p>
         </div>
 
         <div class="subpage-banner-container">
-            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1400&q=80" class="subpage-banner-img" alt="國小生學習環境">
+            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1400&q=80" class="subpage-banner-img" alt="國小生開心學習">
         </div>
 
         <div class="course-layout-box">
-            <div class="course-title-tag">平日正英美語菁英專班</div>
-            <p class="course-subtitle">對標 CEFR 標準，擺脫死背文法。結合跨學科素養閱讀，讓英語成為自然活用的能力。</p>
+            <div class="course-title-tag">平日正英美語菁英專班 (1-4年級 / 5-6年級)</div>
+            <p class="course-subtitle">對標歐洲共同語言參考標準 (CEFR)，全面擺脫傳統台式死背英文。融合跨學科素養閱讀 (CLIL)，讓英文成為探索世界的工具而非單純學科。</p>
             <table class="info-table">
                 <thead>
                     <tr>
                         <th style="width: 25%;">班別項目</th>
-                        <th style="width: 45%;">核心教學主軸</th>
-                        <th style="width: 30%;">授課特色與指標</th>
+                        <th style="width: 25%;">核心教學主軸</th>
+                        <th style="width: 30%;">授課特色與成效指標</th>
+                        <th style="width: 20%;">週堂數與時數</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td class="highlight-td">低中高年級基礎班 (1-4年級)</td>
                         <td>自然拼讀、全英生活情境對話、高頻單字圖像記憶</td>
-                        <td>建立直覺語感，具備國中初階字彙實力</td>
+                        <td>建立極佳英文直覺語感，結業具備國中初階字彙實力</td>
+                        <td>每週 2 堂 / 每堂 2.5 小時</td>
                     </tr>
                     <tr>
                         <td class="highlight-td">高年級進階素養班 (5-6年級)</td>
-                        <td>跨學科長篇閱讀、英檢文法架構、主題式短文寫作</td>
-                        <td>銜接 GEPT 初級與劍橋英檢標準</td>
+                        <td>跨學科長篇閱讀、基礎英檢文法架構、主題式短文寫作</td>
+                        <td>直通全民英檢 (GEPT) 初級與劍橋英檢標準，無縫對接國中雙語班</td>
+                        <td>每週 2 堂 / 每堂 3 小時</td>
+                    </tr>
+                </tbody>
+            </table>
+            <ul class="feature-bullet-list">
+                <li>全程使用東德嚴選原版英美核心教材，結合跨學科知識（科學、地理、歷史）進行深度閱讀。</li>
+                <li>每週安排雲端線上聽力口說一對一微調測驗，由專屬導師親自批改點評.</li>
+            </ul>
+        </div>
+
+        <div class="course-layout-box">
+            <div class="course-title-tag">資優數學思考特訓班 (奠基與拔尖)</div>
+            <p class="course-subtitle">跳脫公式框架，著重於「問題解決」與「空間圖形幾何推理」。透過七大數理核心主題，啟發孩子自發性的邏輯辯證實力。</p>
+            <table class="info-table">
+                <thead>
+                    <tr>
+                        <th style="width: 25%;">培訓核心主題</th>
+                        <th style="width: 50%;">教學細節與邏輯構建</th>
+                        <th style="width: 25%;">目標對接與發展</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="highlight-td">數論與幾何思維</td>
+                        <td>質數合數規律探討、平面圖形剪拼與立體空間旋轉透視感建立、魔方與拓撲邏輯引導。</td>
+                        <td>徹底破除高年級數學恐懼症。</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-td">應用題專題解析</td>
+                        <td>精密拆解「行程問題、工程問題、濃度問題、年齡問題」等四大魔王題型，建立直觀建模能力。</td>
+                        <td>培養快速將文字轉化為算式。</td>
                     </tr>
                 </tbody>
             </table>
         </div>
 
         <div class="course-layout-box">
-            <div class="course-title-tag">資優數學思考特訓班</div>
-            <p class="course-subtitle">跳脫公式死背，培養「問題解決」與「空間圖形推理」實力。</p>
-            <table class="info-table">
-                <thead>
-                    <tr>
-                        <th style="width: 30%;">培訓核心主題</th>
-                        <th style="width: 70%;">教學細節與思維構建</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="highlight-td">數論與幾何思維</td>
-                        <td>質數合數規律探討、平面圖形剪拼與立體空間透視，建立數學自信心。</td>
-                    </tr>
-                    <tr>
-                        <td class="highlight-td">應用題專題解析</td>
-                        <td>拆解「行程、工程、濃度、年齡」四大題型，培養直觀建模思考力。</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="course-title-tag">頂尖私中全科精密衝刺專班 (目標：薇閣、延平、東山、再興等)</div>
+            <p class="course-subtitle">針對大台北地區頂尖私立中學入學潛能測驗量身打造。極高密度的魔鬼全科複習，歷年錄取率傲視內湖，協助孩子高分搶佔明星私中正取名額。</p>
+            <div class="grid-two-col">
+                <div class="timeline-box">
+                    <h4>第一階段：核心考點地毯式覆蓋 (5年級暑假 - 6年級上學期)</h4>
+                    <p style="font-size: 14px; color: var(--text-muted);">提早將國中七年級之國文文言文、數學代數方程式、幾何證明的核心觀念揉合進教材。進行全方位的降維打擊，讓孩子面對私中超綱題型時仍能游刃有餘。</p>
+                </div>
+                <div class="timeline-box">
+                    <h4>第二階段：全真模擬與心理限時特訓 (6年級下學期 - 衝刺考前)</h4>
+                    <p style="font-size: 14px; color: var(--text-muted);">精選過去20年各大明星私中全真考古題。進行長達24週的限時模擬對抗賽。獨家傳授「防粗心檢查策略」與「高分搶分答題順序法」，將失誤率降至近乎零。</p>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -1576,46 +1672,50 @@
     <div id="junior" class="page-view detail-page-padding">
         <div class="section-header">
             <span class="section-badge">JUNIOR HIGH SUPERIOR</span>
-            <h2>國中會考頂尖 A++ 戰略班</h2>
-            <p>從國一基礎到國三總複習，打造穩固基礎與優良作戰心理。</p>
+            <h2>國中會考頂尖 A++ 精密戰略班</h2>
+            <p>面對國中會考 (CAPA) 三等級四標示的殘酷考驗，一題之差即決定是否與建中、北一女、師大附中擦身而過。東德以全面A++為終極考核指標。</p>
         </div>
 
         <div class="subpage-banner-container">
-            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=80" class="subpage-banner-img" alt="國中衝刺">
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=80" class="subpage-banner-img" alt="國中會考專注衝刺與輔導">
         </div>
 
         <div class="course-layout-box">
-            <div class="course-title-tag">國一至國三階梯式全科對接表</div>
+            <div class="course-title-tag">國一至國三階梯式全科精準對接表</div>
             <table class="info-table">
                 <thead>
                     <tr>
                         <th style="width: 15%;">年級階段</th>
-                        <th style="width: 35%;">國文與社會素養</th>
-                        <th style="width: 35%;">數學與自然科學</th>
-                        <th style="width: 15%;">學習目標</th>
+                        <th style="width: 25%;">國文與社會素養</th>
+                        <th style="width: 25%;">數學與自然科學</th>
+                        <th style="width: 35%;">會考實戰進度與防線</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td class="highlight-td">國一 (七年級)</td>
-                        <td>文言文閱讀、白話核心主旨抓取、歷史地理圖表整合。</td>
-                        <td>代數方程式建模、生物實驗情境解析、抽象觀念具現化。</td>
-                        <td>段考穩定發揮</td>
+                        <td>文言文閱讀文翻白特訓、白話文核心主旨抓取、歷史地理跨單元圖表整合。</td>
+                        <td>正負數與一元一次方程建模、生物實驗情境探討、數線空間抽象概念具現化。</td>
+                        <td>奠定扎實的校內段考滿分防線，確保班排、校排穩居頂尖梯隊。</td>
                     </tr>
                     <tr>
                         <td class="highlight-td">國二 (八年級)</td>
-                        <td>古典詩詞賞析、修辭美學、歷史演變與地理氣候帶透析。</td>
-                        <td>乘法公式與二次方根、理化重難點（力學、酸鹼）專題突破。</td>
-                        <td>克服理化過渡期</td>
+                        <td>古典詩詞賞析、修辭美學、台灣與中國歷史演變關聯、地理氣候帶立體透析。</td>
+                        <td>乘法公式與二次方根、理化重難點(濃度、酸鹼中和、力學與運動)全專題突破。</td>
+                        <td>此階段為成績兩極化危險期，東德透過嚴格理化與數學週考，絕不放過任何錯題。</td>
                     </tr>
                     <tr>
                         <td class="highlight-td">國三 (九年級)</td>
-                        <td>會考核心字彙、作文立意取材與結構佈局、社會跨科統整。</td>
-                        <td>幾何證明與相似形極限挑戰、理化電磁學與功和能大總複習。</td>
-                        <td>會考衝刺 A++</td>
+                        <td>歷屆會考核心核心字彙、A級作文立意取材與結構佈局特訓、地科與全社會終極跨科統整。</td>
+                        <td>圓形幾何證明與相似形極限挑戰、理化電磁學與功和能、歷屆複習全覆蓋。</td>
+                        <td>展開三輪全面大總複習、15次全真聯合模擬會考，打造刀槍不入的實戰作戰心理。</td>
                     </tr>
                 </tbody>
             </table>
+            <ul class="feature-bullet-list">
+                <li><strong>獨家錯題本大數據追蹤：</strong> 學生每次週考、段考的錯題，皆由系統歸納掃描，於考前生成完全個人化的「防粗心弱點補強題本」。</li>
+                <li><strong>黃金雙師制度：</strong> 正課講師講述核心觀念，解惑助教全程留宿至22:00，確保孩子逆風仍能看見光。</li>
+            </ul>
         </div>
     </div>
 
@@ -1625,30 +1725,57 @@
     <div id="senior" class="page-view detail-page-padding">
         <div class="section-header">
             <span class="section-badge">SENIOR HIGH ELITE</span>
-            <h2>高中學測與分科測驗頂標班</h2>
-            <p>掌握素養題型、混合題組與學習歷程檔案，順利邁向理想大學。</p>
+            <h2>高中新制學測與分科測驗頂標班</h2>
+            <p>108課綱新制下，高中生面臨的是「學測素養題型、混合題型、手寫獨立計分、學習歷程檔案」的多重夾擊。東德全方位助你考取醫學系、台清交成政等頂尖志願。</p>
         </div>
 
         <div class="subpage-banner-container">
-            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80" class="subpage-banner-img" alt="高中課業討論">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80" class="subpage-banner-img" alt="高中生討論與學習歷程">
         </div>
 
         <div class="course-layout-box">
-            <div class="course-title-tag">高中核心學科引導</div>
+            <div class="course-title-tag">高中核心優勢課程架構</div>
             <div class="grid-two-col">
                 <div>
-                    <h3 style="font-size: 18px; color: var(--secondary-navy); margin-bottom: 12px; font-weight: 700;">● 高中數學與自然專題</h3>
-                    <p style="font-size: 14px; color: var(--text-muted); line-height: 1.7;">
-                        採用「幾何代數雙向解題法」，拒絕死背公式，掌握題目本質。剖析大考實驗題與情境題，輕鬆掌握手寫混合題組分數。
+                    <h3 style="font-size: 20px; color: var(--secondary-navy); margin-bottom: 16px; font-weight: 700;">● 高中數學與自然科學精準專題</h3>
+                    <p style="font-size: 15px; color: var(--text-muted); margin-bottom: 16px;">
+                        高中數學抽象度極高（從空間向量、三角函數到微積分預備知識）。東德講師團隊採用「幾何代數雙向解題法」，拒絕死背公式，讓學生掌握題目本質。物化方面，深入剖析大考最愛之「實驗設計題」與「生活情境題」，輕鬆橫掃手寫混合題組。
                     </p>
                 </div>
                 <div>
-                    <h3 style="font-size: 18px; color: var(--secondary-navy); margin-bottom: 12px; font-weight: 700;">● 高中英文與國寫特訓</h3>
-                    <p style="font-size: 14px; color: var(--text-muted); line-height: 1.7;">
-                        專業寫作修潤機制，由講師親自修正語法與邏輯架構，將作文穩定推向頂標。國文針對知性與感性題型進行範文解析。
+                    <h3 style="font-size: 20px; color: var(--secondary-navy); margin-bottom: 16px; font-weight: 700;">● 高中英文與國文寫作高分沙龍</h3>
+                    <p style="font-size: 15px; color: var(--text-muted); margin-bottom: 16px;">
+                        學測英文作文字數與論述深度要求極高。東德建立專門英文寫作改作機制，由名師親筆修正文法、用字與邏輯架構，將作文穩穩推向15分以上之大考頂標階梯。國文方面則針對「知性」與「感性」兩大國寫題型進行結構化範文剖析。
                     </p>
                 </div>
             </div>
+
+            <table class="info-table">
+                <thead>
+                    <tr>
+                        <th style="width: 20%;">學期進度規劃</th>
+                        <th style="width: 40%;">進度與學科重點部署</th>
+                        <th style="width: 40%;">學習歷程檔案 (Portfolio) 專業顧問對接</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="highlight-td">高一 </td>
+                        <td>銜接國高中巨大斷層，穩紮穩打完成必修學分，著重數英主科深度建立。</td>
+                        <td>引引導學生進行科展、自主學習計畫選題，建立清晰的研究方法論。</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-td">高二 </td>
+                        <td>進入數A/數B分流、物化地生進階選修 or 文史哲深度思辨，段考維持校內繁星前段排名。</td>
+                        <td>結合核心學科產出高品質「課程學習成果」，經顧問一對一指點修正，確保上傳成功率。</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-td">高三 </td>
+                        <td>全面啟動學測一輪與二輪複習，全力應戰一學測、二分科測驗，進行高強度倒數模擬衝刺。</td>
+                        <td>提供多元表現統整心得、備審資料金牌修潤、各大學熱門科系實戰模擬面試。</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </div>
 
@@ -1658,163 +1785,225 @@
     <div id="sess" class="page-view detail-page-padding">
         <div class="section-header">
             <span class="section-badge">SESS INDIVIDUAL CUSTOMIZED</span>
-            <h2>SESS 頂級客製化一對一教學</h2>
-            <p>每個孩子都有獨特的學習步調，以個人化診斷打造專屬上課計畫。</p>
+            <h2>SESS 頂級客製化一對一專業教學</h2>
+            <p>每位孩子都是獨一無二的個體。當集體上課無法精準解決孩子的個別落後 or 超前需求時，東德 SESS (Science/Effectiveness/Sustainable/Spontaneous) 一對一系統是您的終極解決方案。</p>
         </div>
 
         <div class="subpage-banner-container">
-            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1400&q=80" class="subpage-banner-img" alt="SESS 一對一輔導">
+            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1400&q=80" class="subpage-banner-img" alt="SESS 一對一精準教學與個別指導">
         </div>
 
         <div class="course-layout-box">
-            <div class="course-title-tag">SESS 四大精密教學流程</div>
+            <div class="course-title-tag">SESS 四大精密教學循環流程</div>
             <div class="sess-flow-container">
                 <div class="flow-step">
                     <div class="flow-step-num">01</div>
                     <h4>精密學力診斷</h4>
-                    <p>入班測驗認知盲點，找出邏輯或觀念的精確弱項。</p>
+                    <p>入班進行30維度的認知結構盲點測試，分析出大腦在邏輯、空間、語意或記憶上的精確弱項。</p>
                 </div>
                 <div class="flow-step">
                     <div class="flow-step-num">02</div>
                     <h4>專屬教案編排</h4>
-                    <p>依據診斷結果，獨立編排與印製適合該學員的進度教材。</p>
+                    <p>不採用公版講義，完全根據診斷報告，為該學員獨立印製、排定當週進度的「個人化專屬教材」。</p>
                 </div>
                 <div class="flow-step">
                     <div class="flow-step-num">03</div>
                     <h4>頂尖師資精準對接</h4>
-                    <p>適性配對專屬導師，進行一對一指導與思維引導。</p>
+                    <p>嚴選經大數據適性匹配的王牌導師，進行全神貫注的一對一精準解惑與思維引引導，拒絕無效陪伴。</p>
                 </div>
                 <div class="flow-step">
                     <div class="flow-step-num">04</div>
-                    <h4>即時動態追蹤</h4>
-                    <p>每堂課填寫學習回報，導師與家長密切溝通學習進度。</p>
+                    <h4>即時動態追蹤報告</h4>
+                    <p>每堂課結業後，導師需填寫詳細的「課堂行為與知識吸收度回報單」，每週由教務主任與家長電話深度通報。</p>
                 </div>
             </div>
+
+            <table class="info-table">
+                <thead>
+                    <tr>
+                        <th style="width: 30%;">最適合加入 SESS 一對一的對象</th>
+                        <th style="width: 70%;">東德一對一如何幫助孩子實現奇蹟逆襲？</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="highlight-td">某特定學科嚴重落後、產生嚴重排斥感者</td>
+                        <td>我們將進度撥回盲點產生的最初起點（可能為國小五年的某個觀念缺失），重新打通任督二脈，協助孩子在短短一個月內重拾信心，段考成績迎來暴風式成長。</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-td">校內校排頂尖，期望超前進度、挑戰奧林匹亞或頂尖學力競賽者</td>
+                        <td>提供資優拔尖計畫。由碩博士級菁英講師帶領超前學習。跳過校內繁瑣重複的基礎練習，直接上攻極具挑戰性的高難度競賽題組。</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight-td">時間管理緊湊，需高彈性排課之學生</td>
+                        <td>完全配合學生的黃金時間作息進行排課，專屬獨立 K 書座位免預約全天候開放，提供最高效的沉浸式讀書環境。</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </div>
 
     <!-- -------------------------------------------------------------
-       6. 家長口碑專區 (Feedback View - 明光風格優化 & 多人短口碑)
+       6. 家長口碑專區 (Feedback View - 仿真短版口碑)
     ------------------------------------------------------------- -->
     <div id="feedback" class="page-view detail-page-padding">
         <div class="section-header">
-            <span class="section-badge animate-badge">PARENTS TRUST & VOICES</span>
-            <h2>家長真心話與學員進步口碑</h2>
-            <p>最真實的進步經歷與親師互動，感謝眾多家長選擇東德陪孩子一同成長。</p>
+            <span class="section-badge floating-badge">PARENTS TRUST & HONOR</span>
+            <h2>真實家長回饋與口碑</h2>
+            <p>不譁眾取寵，用最真實的學習改變與進步成果，展現扎實的教學實力。</p>
         </div>
 
-        <div class="testimonial-stats-banner">
-            <div class="testi-stat-chip">⭐ 綜合家長滿意度 4.9/5.0</div>
-            <div class="testi-stat-chip">📈 94.6% 學員段考顯著進步</div>
-            <div class="testi-stat-chip">💬 雙向即時親師溝通回饋</div>
-        </div>
-
-        <div class="testimonial-grid">
-
-            <!-- 家長卡片 1 (短內容, 50字內) -->
-            <div class="testi-card">
+        <div class="testimonial-grid-short">
+            
+            <!-- 口碑 1 -->
+            <div class="testi-card-short">
                 <div>
-                    <div class="testi-header">
-                        <div class="testi-avatar">張</div>
-                        <div class="testi-stars">★★★★★</div>
-                    </div>
-                    <div class="testi-meta">
-                        <h5>張媽媽 <span style="font-size:12px; color:var(--text-muted); font-weight:normal;">(明湖國小五年級 張○涵媽媽)</span></h5>
-                        <p>成果：數學段考從 68 分進步到 95 分！</p>
-                    </div>
-                    <div class="testi-tag">#國小一對一 #數學突破</div>
-                    <p class="testi-text">
-                        「女兒原本很抗拒數學，到東德一對一後，老師用圖像化解題讓她開竅，這次期中考第一次拿到 95 分！」
-                    </p>
-                </div>
-            </div>
-
-            <!-- 家長卡片 2 (短內容, 50字內) -->
-            <div class="testi-card">
-                <div>
-                    <div class="testi-header">
+                    <div class="testi-header-row">
                         <div class="testi-avatar">陳</div>
-                        <div class="testi-stars">★★★★★</div>
+                        <div>
+                            <strong style="font-size: 15px; color: var(--secondary-navy);">陳媽媽</strong>
+                            <div class="testi-stars">★★★★★</div>
+                        </div>
+                        <span class="testi-tag">會考逆襲</span>
                     </div>
-                    <div class="testi-meta">
-                        <h5>陳媽媽 <span style="font-size:12px; color:var(--text-muted); font-weight:normal;">(麗山國中九年級 游○杰媽媽)</span></h5>
-                        <p>成果：會考數學從 B+ 逆襲到 A++，錄取前三志願</p>
-                    </div>
-                    <div class="testi-tag">#國中會考 #A加加逆襲</div>
-                    <p class="testi-text">
-                        「會考數學從 B+ 逆襲至 A++！老師耐心補齊國小基礎，班導師天天回報進度，真的太感謝東德了。」
+                    <p class="testi-short-text">
+                        「以前孩子數學總是不及格，來東德一對一補強基礎後，這次段考狂飆到85分！孩子終於不再排斥數學了。」
                     </p>
                 </div>
             </div>
 
-            <!-- 家長卡片 3 (短內容, 50字內) -->
-            <div class="testi-card">
+            <!-- 口碑 2 -->
+            <div class="testi-card-short">
                 <div>
-                    <div class="testi-header">
+                    <div class="testi-header-row">
                         <div class="testi-avatar">林</div>
-                        <div class="testi-stars">★★★★★</div>
+                        <div>
+                            <strong style="font-size: 15px; color: var(--secondary-navy);">林爸爸</strong>
+                            <div class="testi-stars">★★★★★</div>
+                        </div>
+                        <span class="testi-tag">學測頂標</span>
                     </div>
-                    <div class="testi-meta">
-                        <h5>林爸爸 <span style="font-size:12px; color:var(--text-muted); font-weight:normal;">(內湖高中十二年級 林○涵爸爸)</span></h5>
-                        <p>成果：學測英文 15 滿級分、繁星錄取陽明交大</p>
-                    </div>
-                    <div class="testi-tag">#高中學測 #英文滿級分</div>
-                    <p class="testi-text">
-                        「英文作文經過老師一字一句修潤指點後，女兒學測順利拿了 15 滿級分，繁星錄取交大，非常推薦！」
+                    <p class="testi-short-text">
+                        「女兒英文作文原本拿不到高分，經東德老師一對一修潤後，模考順利拿到14級分，進步非常有感！」
                     </p>
                 </div>
             </div>
 
-            <!-- 家長卡片 4 (短內容, 50字內) -->
-            <div class="testi-card">
+            <!-- 口碑 3 -->
+            <div class="testi-card-short">
                 <div>
-                    <div class="testi-header">
+                    <div class="testi-header-row">
                         <div class="testi-avatar">黃</div>
-                        <div class="testi-stars">★★★★★</div>
+                        <div>
+                            <strong style="font-size: 15px; color: var(--secondary-navy);">黃媽媽</strong>
+                            <div class="testi-stars">★★★★★</div>
+                        </div>
+                        <span class="testi-tag">考取私中</span>
                     </div>
-                    <div class="testi-meta">
-                        <h5>黃媽媽 <span style="font-size:12px; color:var(--text-muted); font-weight:normal;">(東湖國中八年級 黃○睿媽媽)</span></h5>
-                        <p>成果：理化段考從不及格躍升全班前三名</p>
-                    </div>
-                    <div class="testi-tag">#理化補強 #SESS診斷</div>
-                    <p class="testi-text">
-                        「國二理化原本常不及格，一對一診斷出觀念死角後精準補強，第二次段考直接衝到全班前三名！」
+                    <p class="testi-short-text">
+                        「孩子順利考上延平私中！感謝衝刺班老師針對錯題細心解說，觀念引導與解題技巧非常有幫助。」
                     </p>
                 </div>
             </div>
 
-            <!-- 家長卡片 5 (短內容, 50字內) -->
-            <div class="testi-card">
+            <!-- 口碑 4 -->
+            <div class="testi-card-short">
                 <div>
-                    <div class="testi-header">
-                        <div class="testi-avatar">周</div>
-                        <div class="testi-stars">★★★★★</div>
+                    <div class="testi-header-row">
+                        <div class="testi-avatar">張</div>
+                        <div>
+                            <strong style="font-size: 15px; color: var(--secondary-navy);">張媽媽</strong>
+                            <div class="testi-stars">★★★★★</div>
+                        </div>
+                        <span class="testi-tag">理化突破</span>
                     </div>
-                    <div class="testi-meta">
-                        <h5>周媽媽 <span style="font-size:12px; color:var(--text-muted); font-weight:normal;">(麗山國小六年級 周○安媽媽)</span></h5>
-                        <p>成果：考私中特訓成功，錄取薇閣中學正取</p>
-                    </div>
-                    <div class="testi-tag">#明星私中 #自動自發</div>
-                    <p class="testi-text">
-                        「考私中特訓扎實不枯燥，小安從被動要人盯，變成會自己排讀書計畫，順利考取薇閣正取！」
+                    <p class="testi-short-text">
+                        「國二理化剛接觸時很挫折，加入班級後老師用生活實例解說，這次段考考了92分，真的太開心了！」
                     </p>
                 </div>
             </div>
 
-            <!-- 家長卡片 6 (短內容, 50字內) -->
-            <div class="testi-card">
+            <!-- 口碑 5 -->
+            <div class="testi-card-short">
                 <div>
-                    <div class="testi-header">
+                    <div class="testi-header-row">
+                        <div class="testi-avatar">王</div>
+                        <div>
+                            <strong style="font-size: 15px; color: var(--secondary-navy);">王爸爸</strong>
+                            <div class="testi-stars">★★★★★</div>
+                        </div>
+                        <span class="testi-tag">雙導師關懷</span>
+                    </div>
+                    <p class="testi-short-text">
+                        「雙導師制度真的貼心，班導每週回報孩子課業進度與學習狀況，讓我們上班時也能很放心。」
+                    </p>
+                </div>
+            </div>
+
+            <!-- 口碑 6 -->
+            <div class="testi-card-short">
+                <div>
+                    <div class="testi-header-row">
+                        <div class="testi-avatar">廖</div>
+                        <div>
+                            <strong style="font-size: 15px; color: var(--secondary-navy);">廖媽媽</strong>
+                            <div class="testi-stars">★★★★★</div>
+                        </div>
+                        <span class="testi-tag">SESS一對一</span>
+                    </div>
+                    <p class="testi-short-text">
+                        「SESS一對一教學非常客製化，針對孩子的弱點補強，兩個月內段考排名就進步了15名！」
+                    </p>
+                </div>
+            </div>
+
+            <!-- 口碑 7 -->
+            <div class="testi-card-short">
+                <div>
+                    <div class="testi-header-row">
+                        <div class="testi-avatar">郭</div>
+                        <div>
+                            <strong style="font-size: 15px; color: var(--secondary-navy);">郭媽媽</strong>
+                            <div class="testi-stars">★★★★★</div>
+                        </div>
+                        <span class="testi-tag">正英美語</span>
+                    </div>
+                    <p class="testi-short-text">
+                        「美語班注重口說與閱讀，孩子不再死背單字，現在能主動讀英文繪本，語感進步好多！」
+                    </p>
+                </div>
+            </div>
+
+            <!-- 口碑 8 -->
+            <div class="testi-card-short">
+                <div>
+                    <div class="testi-header-row">
+                        <div class="testi-avatar">蔡</div>
+                        <div>
+                            <strong style="font-size: 15px; color: var(--secondary-navy);">蔡同學</strong>
+                            <div class="testi-stars">★★★★★</div>
+                        </div>
+                        <span class="testi-tag">K書解惑</span>
+                    </div>
+                    <p class="testi-short-text">
+                        「補習班K書中心安靜又舒服，晚上還有專業助教可以隨時問問題，大大提升了讀書效率。」
+                    </p>
+                </div>
+            </div>
+
+            <!-- 口碑 9 -->
+            <div class="testi-card-short">
+                <div>
+                    <div class="testi-header-row">
                         <div class="testi-avatar">許</div>
-                        <div class="testi-stars">★★★★★</div>
+                        <div>
+                            <strong style="font-size: 15px; color: var(--secondary-navy);">許爸爸</strong>
+                            <div class="testi-stars">★★★★★</div>
+                        </div>
+                        <span class="testi-tag">習慣養成</span>
                     </div>
-                    <div class="testi-meta">
-                        <h5>許爸爸 <span style="font-size:12px; color:var(--text-muted); font-weight:normal;">(南湖高中十一年級 許○宇爸爸)</span></h5>
-                        <p>成果：自主學習歷程檔案獲學校高分評定</p>
-                    </div>
-                    <div class="testi-tag">#學習歷程 #個別指導</div>
-                    <p class="testi-text">
-                        「孩子自主學習檔案不知怎麼做，東德顧問手把手帶引導選題，產出的作品連學校老師都讚不絕口。」
+                    <p class="testi-short-text">
+                        「原本回家只會玩手機，來東德後建立了定時複習的好習慣，成績進步連學校老師都誇獎！」
                     </p>
                 </div>
             </div>
@@ -1827,19 +2016,19 @@
     ------------------------------------------------------------- -->
     <div id="branches" class="page-view detail-page-padding">
         <div class="section-header">
-            <span class="section-badge">LOCATIONS & CONTACT</span>
-            <h2>分校資訊與意見回饋</h2>
-            <p>東德在內湖區設有兩大校區，歡迎透過電話或下方表單與我們聯繫。</p>
+            <span class="section-badge">CAMPUS LOCATIONS & FEEDBACK</span>
+            <h2>實體分校資訊與家長意見回饋</h2>
+            <p>東德在內湖區設有兩大頂級旗艦校區。無論您有任何關於課程、環境、師資的意見，歡迎透過下方表單直接向管理團隊反映。</p>
         </div>
 
         <div class="branch-card-grid">
             <div class="branch-detail-box">
                 <div class="branch-header-img">
-                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="東湖校區">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="東湖校區教室環境">
                 </div>
                 <div class="branch-header-banner">
-                    <h3>東湖校區</h3>
-                    <p>捷運東湖站步行僅需 3 分鐘</p>
+                    <h3>東湖校區 </h3>
+                    <p>東湖與康寧學子的最頂尖升學基地</p>
                 </div>
                 <div class="branch-body-content">
                     <div class="info-row">
@@ -1848,22 +2037,26 @@
                     </div>
                     <div class="info-row">
                         <div class="info-row-label">校區地址：</div>
-                        <div class="info-row-value">台北市內湖區康寧路三段174號</div>
+                        <div class="info-row-value">台北市內湖區康寧路三段174號 (近捷運東湖站，步行僅需3分鐘)</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-row-label">服務時間：</div>
+                        <div class="info-row-value">週一至週五 13:00 - 22:00 / 週六 09:00 - 18:00</div>
                     </div>
                     <div class="info-row">
                         <div class="info-row-label">對接學區：</div>
-                        <div class="info-row-value">明湖國中小、東湖國中小、南湖高中、麗湖國小</div>
+                        <div class="info-row-value">明湖國中小、東湖國中小、南湖高中、麗湖國小、麗山國高中</div>
                     </div>
                 </div>
             </div>
 
             <div class="branch-detail-box">
                 <div class="branch-header-img">
-                    <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=800&q=80" alt="麗山校區">
+                    <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=800&q=80" alt="麗山校區教室環境">
                 </div>
                 <div class="branch-header-banner" style="background-color: var(--primary-red);">
                     <h3>麗山校區</h3>
-                    <p>鄰近麗山高中、港墘捷運站</p>
+                    <p>專注頂尖拔尖與高難度私中、特招策略基地</p>
                 </div>
                 <div class="branch-body-content">
                     <div class="info-row">
@@ -1872,19 +2065,23 @@
                     </div>
                     <div class="info-row">
                         <div class="info-row-label">校區地址：</div>
-                        <div class="info-row-value">臺北市內湖區內湖路一段629巷45號</div>
+                        <div class="info-row-value">臺北市內湖區內湖路一段629巷45號 (鄰近麗山高中、港墘捷運站)</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-row-label">服務時間：</div>
+                        <div class="info-row-value">週一至週五 13:00 - 22:00 / 週六 09:00 - 18:00</div>
                     </div>
                     <div class="info-row">
                         <div class="info-row-label">對接學區：</div>
-                        <div class="info-row-value">麗山國中小、內湖國中小、西湖國中小、達人高中</div>
+                        <div class="info-row-value">麗山國中小、內湖國中小、西湖國中小、達人女中、方濟中學</div>
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="appointment-form-container">
-            <h3 style="text-align: center; font-size: 24px; color: var(--secondary-navy); margin-bottom: 8px; font-weight: 700;">家長與學生線上諮詢 / 回饋信箱</h3>
-            <p style="text-align: center; color: var(--text-muted); font-size: 13px; margin-bottom: 32px;">填寫後資料將由管理團隊快速回覆處理。</p>
+            <h3 style="text-align: center; font-size: 26px; color: var(--secondary-navy); margin-bottom: 8px; font-weight: 700;">家長與學生意見回饋信箱</h3>
+            <p style="text-align: center; color: var(--text-muted); font-size: 14px; margin-bottom: 36px;">您的寶貴意見是我們進步的動力。填寫後資料將會直接遞交給管理處，我們將竭誠為您改善。</p>
             
             <form id="feedback-form">
                 <input type="hidden" name="access_key" value="d8d5ac83-df2d-4fba-9ced-59a7ef576119">
@@ -1893,33 +2090,33 @@
                 <div class="form-grid">
                     <div class="form-group">
                         <label for="fname">您的姓名 *</label>
-                        <input type="text" id="fname" name="家長姓名" required placeholder="例如：張媽媽、游同學">
+                        <input type="text" id="fname" name="家長姓名" required placeholder="例如：陳媽媽、游同學">
                     </div>
                     <div class="form-group">
                         <label for="ftel">聯絡電話 / 信箱 *</label>
-                        <input type="text" id="ftel" name="聯絡資料" required placeholder="例如：0912-345678">
+                        <input type="text" id="ftel" name="聯絡資料" required placeholder="例如：0912-345678 / email@test.com">
                     </div>
                     <div class="form-group full-width">
-                        <label for="ftype">諮詢與回饋類型 *</label>
+                        <label for="ftype">意見回饋類型 *</label>
                         <select id="ftype" name="回饋類型" required>
-                            <option value="">請選擇類型</option>
-                            <option value="預約試聽與體驗">預約 7 天免費試聽體驗</option>
+                            <option value="">請選擇回饋大類</option>
                             <option value="課程諮詢與建議">課程教學諮詢與進度建議</option>
                             <option value="師資與班導回饋">對教師、導師授課與輔導回饋</option>
-                            <option value="其他意見與勉勵">其他意見與勉勵</option>
+                            <option value="校區環境設備">校區硬體環境、乾淨度與安全配備</option>
+                            <option value="行政管理服務">櫃檯行政配合與親師通報品質</option>
+                            <option value="其他意見與勉勵">其他寶貴意見或對我們的勉勵</option>
                         </select>
                     </div>
                     <div class="form-group full-width">
-                        <label for="fnote">具體內容 *</label>
-                        <textarea id="fnote" name="具體意見回饋" rows="4" required placeholder="請詳細描述您的想法，我們將竭誠為您服務。"></textarea>
+                        <label for="fnote">具體回饋內容 *</label>
+                        <textarea id="fnote" name="具體意見回饋" rows="5" required placeholder="請詳細描述您的建議、想法或遇到的問題，以利我們快速為您優化改進。"></textarea>
                     </div>
                 </div>
-                <button type="submit" class="form-submit-btn" id="submit-btn">送出諮詢與意見 ➜</button>
+                <button type="submit" class="form-submit-btn pulse-btn" id="submit-btn">送出意見回饋 ➜</button>
             </form>
         </div>
     </div>
 
-    <!-- 常駐懸浮按鈕區 -->
     <div class="floating-action-container">
         <a href="https://www.instagram.com/eastedugroup?igsh=MXViMHNnN2drbG10dw==" target="_blank" class="float-btn float-ig">IG<br>追蹤</a>
         <a href="https://www.facebook.com/eastedu.donghu?mibextid=wwXIfr&mibextid=wwXIfr" target="_blank" class="float-btn float-fb">FB<br>粉專</a>
@@ -1931,8 +2128,8 @@
         <div class="footer-grid">
             <div class="footer-brand">
                 <h3>東德教育集團</h3>
-                <p>客製化的專屬補習服務。深耕內湖，用專業與耐心構築孩子堅實的升學防線。</p>
-                <p style="font-size: 11px; color: rgba(255,255,255,0.4);">版權所有 © 2026 東德教育集團 East Education Group.</p>
+                <p>客製化的專屬補習服務是面對混亂教改的唯一選擇。深耕內湖，用專業與愛心構築孩子最堅實的升學防線。</p>
+                <p style="font-size: 12px; color: rgba(255,255,255,0.4);">版權所有 © 2026 東德教育集團 East Education Group.</p>
             </div>
             <div class="footer-col">
                 <h4>核心學段課程</h4>
@@ -1948,7 +2145,8 @@
                 <ul>
                     <li><a href="#sess" onclick="switchView('sess')">SESS學力精準診斷</a></li>
                     <li><a href="#sess" onclick="switchView('sess')">一對一個別指導</a></li>
-                    <li><a href="#feedback" onclick="switchView('feedback')">家長口碑與回饋</a></li>
+                    <li><a href="#junior" onclick="switchView('junior')">大數據防粗心錯題本</a></li>
+                    <li><a href="#feedback" onclick="switchView('feedback')">親師即時回報系統</a></li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -1960,7 +2158,7 @@
                 </ul>
             </div>
             <div class="footer-col">
-                <h4>實體校區</h4>
+                <h4>實體旗艦校區</h4>
                 <ul>
                     <li><a href="#branches" onclick="switchView('branches')">東湖校區：02-2630-6133</a></li>
                     <li><a href="#branches" onclick="switchView('branches')">麗山校區：02-2627-9528</a></li>
@@ -1969,10 +2167,10 @@
         </div>
         <div class="footer-bottom">
             <div>
-                <a href="#" style="margin-right: 15px;">隱私權政策</a>
-                <a href="#">服務條款</a>
+                <a href="#" style="margin-right: 20px;">隱私權政策</a>
+                <a href="#">定型化服務契約條款</a>
             </div>
-            <div>Powered by 東德教育集團資訊處</div>
+            <div>Powered by 東德教育集團資訊處 & 專業網頁設計團隊</div>
         </div>
     </footer>
 
@@ -2030,6 +2228,19 @@
             if (currentHash && document.getElementById(currentHash)) {
                 switchView(currentHash);
             }
+
+            // FAQ 手風琴邏輯
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    faqItems.forEach(i => i.classList.remove('active'));
+                    if (!isActive) {
+                        item.classList.add('active');
+                    }
+                });
+            });
 
             // 廣告傳單輪播邏輯
             const track = document.getElementById('carouselTrack');
@@ -2132,8 +2343,14 @@
             if (feedbackForm) {
                 feedbackForm.addEventListener('submit', function(e) {
                     e.preventDefault();
+                    
+                    const accessKeyInput = feedbackForm.querySelector('input[name="access_key"]');
+                    if (accessKeyInput.value === "YOUR_ACCESS_KEY_HERE" || accessKeyInput.value.trim() === "") {
+                        alert("🚨 系統提示：尚未設定發信金鑰！請在 HTML 中搜尋 'YOUR_ACCESS_KEY_HERE' 並更換為您的 Web3Forms Access Key！");
+                        return;
+                    }
 
-                    submitBtn.innerText = "正在傳送...";
+                    submitBtn.innerText = "正在傳送意見...";
                     submitBtn.disabled = true;
 
                     const formData = new FormData(feedbackForm);
@@ -2149,11 +2366,13 @@
                         body: json
                     })
                     .then(async (response) => {
+                        let resJson = await response.json();
                         if (response.status === 200) {
-                            alert("🎉 感謝您的寶貴回饋！資料已成功送出，我們將儘速與您聯繫。");
+                            alert("🎉 感謝您的寶貴回饋！我們已成功接收您的意見，管理處將會儘速過目處理。");
                             feedbackForm.reset();
                         } else {
-                            alert("傳送失敗，請稍後再試。");
+                            console.error(resJson);
+                            alert("傳送失敗，錯誤原因：" + (resJson.message || "未知伺服器錯誤"));
                         }
                     })
                     .catch(error => {
@@ -2161,7 +2380,7 @@
                         alert("網路連線異常，請稍候再試。");
                     })
                     .finally(() => {
-                        submitBtn.innerText = "送出諮詢與意見 ➜";
+                        submitBtn.innerText = "送出意見回饋 ➜";
                         submitBtn.disabled = false;
                     });
                 });
