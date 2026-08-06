@@ -954,16 +954,22 @@
         ------------------------------------------------------------- */
         .sess-flow-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 24px;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
             margin: 50px 0;
+        }
+
+        @media (max-width: 1200px) {
+            .sess-flow-container {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
         }
 
         .flow-step {
             background: white;
             border: 1px solid var(--border-light);
             border-radius: 12px;
-            padding: 30px;
+            padding: 30px 20px;
             text-align: center;
             position: relative;
             box-shadow: var(--shadow-sm);
@@ -1843,7 +1849,7 @@
         </div>
 
         <div class="course-layout-box">
-            <div class="course-title-tag">SESS 四大精密教學循環流程</div>
+            <div class="course-title-tag">SESS 五大精密教學循環流程</div>
             <div class="sess-flow-container">
                 <div class="flow-step">
                     <div class="flow-step-num">01</div>
