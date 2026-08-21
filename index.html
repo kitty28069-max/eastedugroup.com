@@ -2,6 +2,16 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18051494925"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'AW-18051494925');
+    </script>
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>東德教育集團 | 頂級客製化升學與專業一對一課輔機構</title>
     <meta name="description" content="東德教育集團深耕內湖。引領108課綱素養教育，提供國小、國中、高中全科精密指導、私中頂尖衝刺班、及獨家SESS一對一客製化課程。七天免費試聽預約中。">
@@ -1847,7 +1857,7 @@
             <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1400&q=80" class="subpage-banner-img" alt="SESS 一對一精準教學與個別指導">
         </div>
 
-        <!-- 新增：創辦歷史與升學成果 -->
+        <!-- 創辦歷史與升學成果 -->
         <div class="course-layout-box">
             <div class="course-title-tag">品牌歷史與升學榮譽</div>
             <p class="course-subtitle">
@@ -1855,7 +1865,7 @@
             </p>
         </div>
 
-        <!-- 新增：東德 SESS VS 他班團班對比表 -->
+        <!-- 東德 SESS VS 他班團班對比表 -->
         <div class="course-layout-box">
             <div class="course-title-tag">東德 SESS 客製化 VS 他班團班大鍋炒</div>
             <p class="course-subtitle">來自南陽街客製化的教育權威！因材施教，擺脫傳統補習班流水線集體大鍋炒，打造真正勝利贏家！</p>
@@ -1897,7 +1907,7 @@
             </table>
         </div>
 
-        <!-- 新增：東德 3+2 服務保證 -->
+        <!-- 東德 3+2 服務保證 -->
         <div class="course-layout-box">
             <div class="course-title-tag">本班提供 3+2 服務保證</div>
             <div class="pillars-grid" style="margin-top: 24px;">
@@ -1955,7 +1965,7 @@
             </div>
         </div>
 
-        <!-- 新增：服務內容與服務特色 -->
+        <!-- 服務內容與服務特色 -->
         <div class="course-layout-box">
             <div class="course-title-tag">SESS 每日服務內容與五大特色</div>
             <div class="grid-two-col">
@@ -1986,7 +1996,7 @@
             </div>
         </div>
 
-        <!-- 新增：高中/職 SESS 客製班管理辦法 -->
+        <!-- 高中/職 SESS 客製班管理辦法 -->
         <div class="course-layout-box">
             <div class="course-title-tag">東德教育集團 高中 / 職 SESS 客製班管理辦法</div>
             <p class="course-subtitle">為維持高標準教學秩序與品質，請學員與家長共同遵守以下規定：</p>
@@ -2473,155 +2483,6 @@
                     }
                 });
             });
-
-            const track = document.getElementById('carouselTrack');
-            const prevBtn = document.getElementById('prevBtn');
-            const nextBtn = document.getElementById('nextBtn');
-            const dotsContainer = document.getElementById('carouselDots');
-            const cards = document.querySelectorAll('.carousel-card');
-
-            if (track && cards.length > 0) {
-                let currentIndex = 0;
-
-                const getVisibleCards = () => {
-                    if (window.innerWidth <= 768) return 1;
-                    if (window.innerWidth <= 1024) return 2;
-                    return 3;
-                };
-
-                const getMaxIndex = () => {
-                    return Math.max(0, cards.length - getVisibleCards());
-                };
-
-                const createDots = () => {
-                    dotsContainer.innerHTML = '';
-                    const totalDots = getMaxIndex() + 1;
-                    for (let i = 0; i < totalDots; i++) {
-                        const dot = document.createElement('div');
-                        dot.classList.add('dot');
-                        if (i === 0) dot.classList.add('active');
-                        dot.addEventListener('click', () => goToSlide(i));
-                        dotsContainer.appendChild(dot);
-                    }
-                };
-
-                const updateDots = () => {
-                    const dots = document.querySelectorAll('.dot');
-                    dots.forEach((dot, idx) => {
-                        dot.classList.toggle('active', idx === currentIndex);
-                    });
-                };
-
-                const goToSlide = (index) => {
-                    const maxIndex = getMaxIndex();
-                    if (index < 0) index = 0;
-                    if (index > maxIndex) index = maxIndex;
-                    
-                    currentIndex = index;
-                    const cardWidth = cards[0].getBoundingClientRect().width + 20;
-                    track.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
-                    updateDots();
-                };
-
-                nextBtn.addEventListener('click', () => {
-                    if (currentIndex < getMaxIndex()) {
-                        goToSlide(currentIndex + 1);
-                    } else {
-                        goToSlide(0);
-                    }
-                });
-
-                prevBtn.addEventListener('click', () => {
-                    if (currentIndex > 0) {
-                        goToSlide(currentIndex - 1);
-                    } else {
-                        goToSlide(getMaxIndex());
-                    }
-                });
-
-                let autoSlide = setInterval(() => {
-                    if (currentIndex < getMaxIndex()) {
-                        goToSlide(currentIndex + 1);
-                    } else {
-                        goToSlide(0);
-                    }
-                }, 4000);
-
-                const carouselWrapper = document.querySelector('.carousel-wrapper');
-                carouselWrapper.addEventListener('mouseenter', () => clearInterval(autoSlide));
-                carouselWrapper.addEventListener('mouseleave', () => {
-                    autoSlide = setInterval(() => {
-                        if (currentIndex < getMaxIndex()) {
-                            goToSlide(currentIndex + 1);
-                        } else {
-                            goToSlide(0);
-                        }
-                    }, 4000);
-                });
-
-                window.addEventListener('resize', () => {
-                    createDots();
-                    goToSlide(0);
-                });
-
-                createDots();
-            }
-
-            const feedbackForm = document.getElementById('feedback-form');
-            const submitBtn = document.getElementById('submit-btn');
-
-            if (feedbackForm) {
-                feedbackForm.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    
-                    const accessKeyInput = feedbackForm.querySelector('input[name="access_key"]');
-                    if (!accessKeyInput || !accessKeyInput.value.trim() || accessKeyInput.value === "YOUR_ACCESS_KEY_HERE") {
-                        alert("🚨 系統提示：尚未設定發信金鑰！請在 HTML 中設定 Web3Forms Access Key！");
-                        return;
-                    }
-
-                    submitBtn.innerText = "正在傳送意見...";
-                    submitBtn.disabled = true;
-
-                    const formData = new FormData(feedbackForm);
-                    const object = Object.fromEntries(formData);
-                    const json = JSON.stringify(object);
-
-                    fetch('https://api.web3forms.com/submit', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Accept': 'application/json'
-                        },
-                        body: json
-                    })
-                    .then(async (response) => {
-                        let resJson = await response.json();
-                        if (response.status === 200) {
-                            alert("🎉 感謝您的寶貴回饋！我們已成功接收您的意見，管理處將會儘速處理。");
-                            feedbackForm.reset();
-                        } else {
-                            console.error(resJson);
-                            alert("傳送失敗，錯誤原因：" + (resJson.message || "未知伺服器錯誤"));
-                        }
-                    })
-                    .catch(error => {
-                        console.error(error);
-                        alert("網路連線異常，請稍候再試。");
-                    })
-                    .finally(() => {
-                        submitBtn.innerText = "送出意見回饋 ➜";
-                        submitBtn.disabled = false;
-                    });
-                });
-            }
-        });
-
-        window.addEventListener('popstate', () => {
-            const currentHash = window.location.hash.replace('#', '') || 'home';
-            if (document.getElementById(currentHash)) {
-                switchView(currentHash);
-            }
         });
     </script>
 </body>
