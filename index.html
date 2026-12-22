@@ -535,6 +535,64 @@
             border-radius: 10px;
         }
 
+        .carousel-track-container {
+            touch-action: pan-y;
+            user-select: none;
+        }
+
+        .carousel-card-img {
+            cursor: zoom-in;
+        }
+
+        /* 廣告高清預覽燈箱 */
+        .flyer-lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 30, 56, 0.85);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .flyer-lightbox.active {
+            display: flex;
+        }
+
+        .flyer-lightbox-inner {
+            position: relative;
+            max-width: 720px;
+            width: 100%;
+            background: #fff;
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+
+        .flyer-lightbox-inner img {
+            max-height: 75vh;
+            margin: 0 auto 12px;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+
+        .flyer-lightbox-close {
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            background: var(--secondary-navy);
+            color: #fff;
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
         /* -------------------------------------------------------------
            4. 分頁內容：首頁 (Home View)
         ------------------------------------------------------------- */
@@ -2454,6 +2512,43 @@
             </div>
 
         </div>
+
+        <div class="appointment-form-container" style="margin-top: 56px;">
+            <h3 style="text-align: center; font-size: 26px; color: var(--secondary-navy); margin-bottom: 8px; font-weight: 700;">家長與學生意見回饋信箱</h3>
+            <p style="text-align: center; color: var(--text-muted); font-size: 14px; margin-bottom: 36px;">您的寶貴意見是我們進步的動力。填寫後資料將會直接遞交給管理處，我們將竭誠為您改善。</p>
+            
+            <form id="feedback-form" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="d8d5ac83-df2d-4fba-9ced-59a7ef576119">
+                <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fname">您的姓名 *</label>
+                        <input type="text" id="fname" name="家長姓名" required placeholder="例如：陳媽媽、游同學">
+                    </div>
+                    <div class="form-group">
+                        <label for="ftel">聯絡電話 / 信箱 *</label>
+                        <input type="text" id="ftel" name="聯絡資料" required placeholder="例如：0912-345678 / email@test.com">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="ftype">意見回饋類型 *</label>
+                        <select id="ftype" name="回饋類型" required>
+                            <option value="">請選擇回饋大類</option>
+                            <option value="課程諮詢與建議">課程教學諮詢與進度建議</option>
+                            <option value="師資與班導回饋">對教師、學輔老師輔導回饋</option>
+                            <option value="校區環境設備">校區硬體環境、乾淨度與安全配備</option>
+                            <option value="行政管理服務">櫃檯行政配合與親師通報品質</option>
+                            <option value="其他意見與勉勵">其他寶貴意見或對我們的勉勵</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="fnote">具體回饋內容 *</label>
+                        <textarea id="fnote" name="具體意見回饋" rows="5" required placeholder="請詳細描述您的建議、想法或遇到的問題，以利我們快速為您優化改進。"></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="form-submit-btn pulse-btn" id="submit-btn">送出意見回饋 ➜</button>
+            </form>
+        </div>
     </div>
 
     <!-- -------------------------------------------------------------
@@ -2461,9 +2556,9 @@
     ------------------------------------------------------------- -->
     <div id="branches" class="page-view detail-page-padding">
         <div class="section-header">
-            <span class="section-badge">CAMPUS LOCATIONS & FEEDBACK</span>
-            <h2>實體分校資訊與家長意見回饋（東湖校區・麗山校區）</h2>
-            <p>東德深耕內湖區 15 年，設有東湖與麗山兩大實體校區。無論您有任何關於課程、環境、師資的意見，歡迎透過下方表單直接向管理團隊反映。</p>
+            <span class="section-badge">CAMPUS LOCATIONS</span>
+            <h2>實體分校資訊（東湖校區・麗山校區）</h2>
+            <p>東德深耕內湖區 15 年，設有東湖與麗山兩大實體校區，歡迎來電或親臨現場諮詢課程與預約免費試讀。</p>
         </div>
 
         <div class="branch-card-grid">
@@ -2538,42 +2633,7 @@
             </div>
         </div>
 
-        <div class="appointment-form-container">
-            <h3 style="text-align: center; font-size: 26px; color: var(--secondary-navy); margin-bottom: 8px; font-weight: 700;">家長與學生意見回饋信箱</h3>
-            <p style="text-align: center; color: var(--text-muted); font-size: 14px; margin-bottom: 36px;">您的寶貴意見是我們進步的動力。填寫後資料將會直接遞交給管理處，我們將竭誠為您改善。</p>
-            
-            <form id="feedback-form" action="https://api.web3forms.com/submit" method="POST">
-                <input type="hidden" name="access_key" value="d8d5ac83-df2d-4fba-9ced-59a7ef576119">
-                <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
-
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="fname">您的姓名 *</label>
-                        <input type="text" id="fname" name="家長姓名" required placeholder="例如：陳媽媽、游同學">
-                    </div>
-                    <div class="form-group">
-                        <label for="ftel">聯絡電話 / 信箱 *</label>
-                        <input type="text" id="ftel" name="聯絡資料" required placeholder="例如：0912-345678 / email@test.com">
-                    </div>
-                    <div class="form-group full-width">
-                        <label for="ftype">意見回饋類型 *</label>
-                        <select id="ftype" name="回饋類型" required>
-                            <option value="">請選擇回饋大類</option>
-                            <option value="課程諮詢與建議">課程教學諮詢與進度建議</option>
-                            <option value="師資與班導回饋">對教師、學輔老師輔導回饋</option>
-                            <option value="校區環境設備">校區硬體環境、乾淨度與安全配備</option>
-                            <option value="行政管理服務">櫃檯行政配合與親師通報品質</option>
-                            <option value="其他意見與勉勵">其他寶貴意見或對我們的勉勵</option>
-                        </select>
-                    </div>
-                    <div class="form-group full-width">
-                        <label for="fnote">具體回饋內容 *</label>
-                        <textarea id="fnote" name="具體意見回饋" rows="5" required placeholder="請詳細描述您的建議、想法或遇到的問題，以利我們快速為您優化改進。"></textarea>
-                    </div>
-                </div>
-                <button type="submit" class="form-submit-btn pulse-btn" id="submit-btn">送出意見回饋 ➜</button>
-            </form>
-        </div>
+        
     </div>
 
     <div class="floating-action-container">
@@ -2581,6 +2641,14 @@
         <a href="https://www.facebook.com/eastedu.donghu?mibextid=wwXIfr&mibextid=wwXIfr" target="_blank" class="float-btn float-fb">FB<br>粉專</a>
         <a href="https://line.me/R/ti/p/@cmf7366s" target="_blank" class="float-btn float-line">LINE<br>諮詢</a>
         <a href="tel:0226306133" class="float-btn float-phone">撥打<br>電話</a>
+    </div>
+
+    <div class="flyer-lightbox" id="flyerLightbox" aria-hidden="true">
+        <div class="flyer-lightbox-inner">
+            <button type="button" class="flyer-lightbox-close" id="lightboxClose" aria-label="關閉預覽">&times;</button>
+            <img id="lightboxImg" src="" alt="廣告傳單高清預覽">
+            <p id="lightboxTitle" style="font-weight: 700; color: var(--secondary-navy);"></p>
+        </div>
     </div>
 
     <footer>
@@ -2677,14 +2745,17 @@
         }
 
         function initCarousel() {
+            const wrapper = document.querySelector('.carousel-wrapper');
             const track = document.getElementById('carouselTrack');
             const prevBtn = document.getElementById('prevBtn');
             const nextBtn = document.getElementById('nextBtn');
             const dotsContainer = document.getElementById('carouselDots');
-            if (!track || !prevBtn || !nextBtn || !dotsContainer) return;
+            if (!wrapper || !track || !prevBtn || !nextBtn || !dotsContainer) return;
 
             const cards = Array.from(track.children);
             let currentIndex = 0;
+            let autoTimer = null;
+            let touchStartX = 0;
 
             function getVisibleCount() {
                 if (window.innerWidth <= 768) return 1;
@@ -2706,6 +2777,7 @@
                     dot.addEventListener('click', () => {
                         currentIndex = i;
                         updateCarousel();
+                        restartAutoPlay();
                     });
                     dotsContainer.appendChild(dot);
                 }
@@ -2727,15 +2799,84 @@
                 });
             }
 
-            prevBtn.addEventListener('click', () => {
-                currentIndex = currentIndex > 0 ? currentIndex - 1 : getMaxIndex();
-                updateCarousel();
-            });
-
-            nextBtn.addEventListener('click', () => {
+            function goNext() {
                 currentIndex = currentIndex < getMaxIndex() ? currentIndex + 1 : 0;
                 updateCarousel();
+            }
+
+            function goPrev() {
+                currentIndex = currentIndex > 0 ? currentIndex - 1 : getMaxIndex();
+                updateCarousel();
+            }
+
+            function startAutoPlay() {
+                stopAutoPlay();
+                autoTimer = setInterval(goNext, 4000);
+            }
+
+            function stopAutoPlay() {
+                if (autoTimer) {
+                    clearInterval(autoTimer);
+                    autoTimer = null;
+                }
+            }
+
+            function restartAutoPlay() {
+                stopAutoPlay();
+                startAutoPlay();
+            }
+
+            prevBtn.addEventListener('click', () => { goPrev(); restartAutoPlay(); });
+            nextBtn.addEventListener('click', () => { goNext(); restartAutoPlay(); });
+
+            wrapper.addEventListener('mouseenter', stopAutoPlay);
+            wrapper.addEventListener('mouseleave', startAutoPlay);
+
+            track.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].clientX;
+                stopAutoPlay();
+            }, { passive: true });
+
+            track.addEventListener('touchend', (e) => {
+                const diff = e.changedTouches[0].clientX - touchStartX;
+                if (Math.abs(diff) > 45) {
+                    diff < 0 ? goNext() : goPrev();
+                }
+                startAutoPlay();
+            }, { passive: true });
+
+            // 點擊傳單圖片開啟高清預覽燈箱
+            const lightbox = document.getElementById('flyerLightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxTitle = document.getElementById('lightboxTitle');
+            const lightboxClose = document.getElementById('lightboxClose');
+
+            cards.forEach((card) => {
+                const img = card.querySelector('.carousel-card-img');
+                const title = card.querySelector('h4')?.innerText || '';
+                const detailHref = card.querySelector('.carousel-card-btn')?.getAttribute('href');
+                if (img && lightbox && lightboxImg) {
+                    img.addEventListener('click', () => {
+                        lightboxImg.src = detailHref || img.src;
+                        lightboxTitle.textContent = title;
+                        lightbox.classList.add('active');
+                        stopAutoPlay();
+                    });
+                }
             });
+
+            if (lightbox && lightboxClose) {
+                lightboxClose.addEventListener('click', () => {
+                    lightbox.classList.remove('active');
+                    startAutoPlay();
+                });
+                lightbox.addEventListener('click', (e) => {
+                    if (e.target === lightbox) {
+                        lightbox.classList.remove('active');
+                        startAutoPlay();
+                    }
+                });
+            }
 
             window.addEventListener('resize', () => {
                 renderDots();
@@ -2744,6 +2885,7 @@
 
             renderDots();
             updateCarousel();
+            startAutoPlay();
         }
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -2799,5 +2941,5 @@
 index.html
 目前顯示的是「index.html」。
 
-index-v2.html
-目前顯示的是「index-v2.html」。
+index-updated.html
+目前顯示的是「index-updated.html」。
